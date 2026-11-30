@@ -1,55 +1,49 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
   <title>Ganaie Hashim — Official Portal</title>
   <style>
-    /* ================= 2026 iOS GLASSMORPHISM VARIABLES ================= */
-    :root[data-theme="dark"] {
-      --bg-primary: #06070b;
-      --bg-secondary: #0e1118;
-      --board-bg: rgba(18, 21, 32, 0.62);
-      --card-bg: rgba(28, 33, 48, 0.65);
-      --card-bg-hover: rgba(38, 45, 65, 0.8);
-      --glass-border: rgba(255, 255, 255, 0.11);
-      --glass-highlight: rgba(56, 189, 248, 0.35);
-      --text-primary: #f8fafc;
-      --text-secondary: #94a3b8;
-      --accent: #38bdf8;
-      --accent-glow: rgba(56, 189, 248, 0.3);
-      --accent-gradient: linear-gradient(135deg, #38bdf8, #818cf8, #c084fc);
-      --danger: #f43f5e;
-      --skeleton-base: rgba(255, 255, 255, 0.06);
-      --skeleton-shine: rgba(255, 255, 255, 0.15);
-      --shadow: 0 16px 40px rgba(0, 0, 0, 0.55);
-      --orb-1: #3b82f6;
-      --orb-2: #8b5cf6;
-      --orb-3: #06b6d4;
-    }
-
+    /* ================= DEFAULT LIGHT (WHITE) THEME ================= */
     :root[data-theme="light"] {
-      --bg-primary: #eef2f9;
-      --bg-secondary: #e2e8f0;
-      --board-bg: rgba(255, 255, 255, 0.6);
-      --card-bg: rgba(255, 255, 255, 0.82);
-      --card-bg-hover: rgba(255, 255, 255, 0.96);
-      --glass-border: rgba(15, 23, 42, 0.1);
-      --glass-highlight: rgba(2, 132, 199, 0.35);
+      --bg-main: #ffffff;
+      --bg-surface: rgba(255, 255, 255, 0.88);
+      --bg-subtle: #f4f7fb;
+      --bg-hover: #edf2f9;
+      --border-color: #e2e8f0;
       --text-primary: #0f172a;
       --text-secondary: #475569;
       --accent: #0284c7;
       --accent-glow: rgba(2, 132, 199, 0.22);
       --accent-gradient: linear-gradient(135deg, #0284c7, #4f46e5, #9333ea);
       --danger: #e11d48;
-      --skeleton-base: rgba(15, 23, 42, 0.08);
-      --skeleton-shine: rgba(255, 255, 255, 0.75);
-      --shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
-      --orb-1: #60a5fa;
-      --orb-2: #c084fc;
-      --orb-3: #38bdf8;
+      --danger-bg: rgba(225, 29, 72, 0.06);
+      --danger-border: rgba(225, 29, 72, 0.22);
+      --skeleton-base: #e2e8f0;
+      --skeleton-shine: rgba(255, 255, 255, 0.85);
     }
 
+    /* ================= DARK (BLACK) THEME ================= */
+    :root[data-theme="dark"] {
+      --bg-main: #07090e;
+      --bg-surface: rgba(13, 17, 26, 0.88);
+      --bg-subtle: #111622;
+      --bg-hover: #192030;
+      --border-color: rgba(255, 255, 255, 0.1);
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --accent: #38bdf8;
+      --accent-glow: rgba(56, 189, 248, 0.25);
+      --accent-gradient: linear-gradient(135deg, #38bdf8, #818cf8, #c084fc);
+      --danger: #f43f5e;
+      --danger-bg: rgba(244, 63, 94, 0.08);
+      --danger-border: rgba(244, 63, 94, 0.25);
+      --skeleton-base: #161c2a;
+      --skeleton-shine: rgba(255, 255, 255, 0.12);
+    }
+
+    /* ================= RESET & ZERO GAP EDGE-TO-EDGE ================= */
     * {
       margin: 0;
       padding: 0;
@@ -61,107 +55,50 @@
     html, body {
       width: 100%;
       max-width: 100%;
+      min-height: 100vh;
+      margin: 0;
+      padding: 0;
       overflow-x: hidden;
       scroll-behavior: smooth;
-      background-color: var(--bg-primary);
+      background-color: var(--bg-main);
       color: var(--text-primary);
-      transition: background-color 0.35s ease, color 0.35s ease;
+      transition: background-color 0.3s ease, color 0.3s ease;
     }
 
-    body {
-      min-height: 100vh;
-      position: relative;
-    }
-
-    /* ================= CUSTOM SCROLLBAR ================= */
     ::-webkit-scrollbar {
-      width: 6px;
+      width: 5px;
     }
     ::-webkit-scrollbar-track {
       background: transparent;
     }
     ::-webkit-scrollbar-thumb {
-      background: var(--glass-border);
-      border-radius: 20px;
+      background: var(--border-color);
+      border-radius: 10px;
     }
 
-    /* ================= AMBIENT BACKGROUND ORBS ================= */
-    .ambient-bg {
-      position: fixed;
-      inset: 0;
-      z-index: -1;
-      overflow: hidden;
-      pointer-events: none;
-    }
-    .orb {
-      position: absolute;
-      border-radius: 50%;
-      filter: blur(90px);
-      opacity: 0.32;
-    }
-    .orb-1 {
-      width: 280px;
-      height: 280px;
-      background: var(--orb-1);
-      top: -60px;
-      left: -60px;
-    }
-    .orb-2 {
-      width: 300px;
-      height: 300px;
-      background: var(--orb-2);
-      bottom: 8%;
-      right: -60px;
-    }
-    .orb-3 {
-      width: 240px;
-      height: 240px;
-      background: var(--orb-3);
-      top: 42%;
-      left: 30%;
-    }
-
-    /* ================= MAIN PAGE WRAPPER (100% ALIGNED) ================= */
-    .page-container {
+    /* ================= SINGLE EDGE-TO-EDGE CONTAINER ================= */
+    .main-card {
       width: 100%;
-      max-width: 1060px;
-      margin: 0 auto;
-      padding: 12px 12px 28px;
+      min-height: 100vh;
+      background: var(--bg-surface);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
       display: flex;
       flex-direction: column;
-      gap: 12px;
     }
 
-    .glass-board {
-      background: var(--board-bg);
-      backdrop-filter: blur(22px) saturate(180%);
-      -webkit-backdrop-filter: blur(22px) saturate(180%);
-      border: 1px solid var(--glass-border);
-      box-shadow: var(--shadow);
-    }
-
-    .glass-card {
-      background: var(--card-bg);
-      border: 1px solid var(--glass-border);
-      transition: transform 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
-    }
-
-    /* ================= SKELETON LOADER (EXACT LAYOUT MATCH) ================= */
+    /* ================= SKELETON LOADER (EDGE-TO-EDGE) ================= */
     #skeleton-screen {
       width: 100%;
-      max-width: 1060px;
-      margin: 0 auto;
-      padding: 12px 12px 28px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
+      min-height: 100vh;
+      background: var(--bg-main);
       transition: opacity 0.4s ease;
     }
     .sk-shimmer {
       background: var(--skeleton-base);
       position: relative;
       overflow: hidden;
-      border-radius: 12px;
+      border-radius: 10px;
     }
     .sk-shimmer::after {
       content: "";
@@ -169,19 +106,19 @@
       inset: 0;
       transform: translateX(-100%);
       background: linear-gradient(90deg, transparent, var(--skeleton-shine), transparent);
-      animation: shimmer 1.4s infinite;
+      animation: shimmer 1.3s infinite;
     }
     @keyframes shimmer {
       100% { transform: translateX(100%); }
     }
     .sk-header {
       width: 100%;
-      height: 64px;
-      border-radius: 20px;
+      height: 62px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 0 14px;
+      padding: 0 16px;
+      border-bottom: 1px solid var(--border-color);
     }
     .sk-profile {
       display: flex;
@@ -189,55 +126,54 @@
       gap: 10px;
     }
     .sk-avatar {
-      width: 42px;
-      height: 42px;
+      width: 40px;
+      height: 40px;
       border-radius: 50%;
     }
     .sk-name {
       width: 130px;
       height: 18px;
-      border-radius: 8px;
     }
     .sk-actions {
       display: flex;
       gap: 8px;
     }
     .sk-icon {
-      width: 40px;
-      height: 40px;
-      border-radius: 12px;
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
     }
     .sk-tabs {
       width: 100%;
-      height: 50px;
-      border-radius: 18px;
+      height: 52px;
+      padding: 8px 16px;
+      border-bottom: 1px solid var(--border-color);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
     }
-    .sk-board {
+    .sk-tab-pill {
       width: 100%;
-      border-radius: 24px;
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
+      height: 100%;
+      border-radius: 10px;
     }
     .sk-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 14px;
     }
-    .sk-card {
-      padding: 14px;
-      border-radius: 18px;
-      border: 1px solid var(--glass-border);
+    .sk-item {
+      padding: 16px;
+      border-bottom: 1px solid var(--border-color);
+      border-right: 1px solid var(--border-color);
     }
     .sk-img {
       width: 100%;
-      height: 165px;
-      border-radius: 14px;
-      margin-bottom: 12px;
+      height: 180px;
+      border-radius: 12px;
+      margin-bottom: 14px;
     }
     .sk-title {
-      width: 72%;
+      width: 68%;
       height: 20px;
       margin-bottom: 12px;
     }
@@ -249,16 +185,16 @@
     .sk-btn {
       width: 100%;
       height: 44px;
-      border-radius: 14px;
-      margin-top: 12px;
+      border-radius: 12px;
+      margin-top: 14px;
     }
 
-    /* ================= MAIN CONTENT ENTRY ANIMATION ================= */
+    /* ================= ENTRY ANIMATION ================= */
     #app-content {
       display: none;
       opacity: 0;
-      transform: translateY(16px);
-      transition: opacity 0.5s ease, transform 0.5s ease;
+      transform: translateY(10px);
+      transition: opacity 0.45s ease, transform 0.45s ease;
     }
     #app-content.loaded {
       display: flex;
@@ -268,34 +204,35 @@
       transform: translateY(0);
     }
 
-    /* ================= HEADER (FULL CONTAINER WIDTH) ================= */
+    /* ================= HEADER (EDGE-TO-EDGE) ================= */
     .header {
       width: 100%;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 10px 14px;
-      border-radius: 20px;
+      padding: 10px 16px;
+      background: var(--bg-surface);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border-color);
       position: sticky;
-      top: 10px;
+      top: 0;
       z-index: 50;
     }
     .brand {
       display: flex;
       align-items: center;
-      gap: 11px;
+      gap: 10px;
       text-decoration: none;
       color: var(--text-primary);
       min-width: 0;
     }
     .brand-img {
-      width: 42px;
-      height: 42px;
+      width: 40px;
+      height: 40px;
       border-radius: 50%;
       object-fit: cover;
       border: 2px solid var(--accent);
-      box-shadow: 0 0 12px var(--accent-glow);
-      background: var(--bg-secondary);
       flex-shrink: 0;
     }
     .brand-name {
@@ -315,11 +252,11 @@
       flex-shrink: 0;
     }
     .icon-btn {
-      width: 40px;
-      height: 40px;
-      border-radius: 13px;
-      border: 1px solid var(--glass-border);
-      background: rgba(255, 255, 255, 0.05);
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-subtle);
       color: var(--text-primary);
       display: flex;
       align-items: center;
@@ -327,42 +264,39 @@
       cursor: pointer;
       transition: all 0.2s ease;
     }
-    .icon-btn:hover {
-      border-color: var(--glass-highlight);
-      background: var(--card-bg-hover);
-    }
     .icon-btn:active {
       transform: scale(0.92);
     }
     .icon-btn svg {
-      width: 20px;
-      height: 20px;
+      width: 19px;
+      height: 19px;
     }
 
-    /* ================= FULL-WIDTH ALIGNED TABS ================= */
+    /* ================= TABS BAR (EDGE-TO-EDGE) ================= */
     .tabs-bar {
       width: 100%;
       display: grid;
       grid-template-columns: 1fr 1fr;
-      padding: 5px;
-      border-radius: 18px;
-      gap: 6px;
+      gap: 8px;
+      padding: 8px 16px;
+      background: var(--bg-subtle);
+      border-bottom: 1px solid var(--border-color);
     }
     .tab-btn {
       width: 100%;
       border: none;
       background: transparent;
       color: var(--text-secondary);
-      font-size: 0.94rem;
+      font-size: 0.93rem;
       font-weight: 600;
-      padding: 11px 16px;
-      border-radius: 14px;
+      padding: 10px 14px;
+      border-radius: 10px;
       cursor: pointer;
-      transition: all 0.25s ease;
+      transition: all 0.2s ease;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
+      gap: 7px;
     }
     .tab-btn:active {
       transform: scale(0.97);
@@ -370,111 +304,97 @@
     .tab-btn.active {
       background: var(--accent-gradient);
       color: #ffffff;
-      box-shadow: 0 4px 16px var(--accent-glow);
+      box-shadow: 0 4px 12px var(--accent-glow);
     }
 
-    /* ================= UNIFIED OUTER BOARD (KEEPS ALL CARDS TOGETHER) ================= */
-    .unified-board {
-      width: 100%;
-      border-radius: 24px;
-      padding: 14px;
-    }
-
+    /* ================= SECTIONS (NO EXTRA NESTED CARDS) ================= */
     .tab-section {
       display: none;
       width: 100%;
       flex-direction: column;
-      gap: 14px;
-      animation: fadeSection 0.35s ease;
+      animation: fadeIn 0.3s ease;
     }
     .tab-section.active {
       display: flex;
     }
-    @keyframes fadeSection {
-      from { opacity: 0; transform: translateY(8px); }
-      to { opacity: 1; transform: translateY(0); }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
     }
 
-    /* ================= 3-CARDS GRID (3 COLUMNS DESKTOP, 1 COLUMN MOBILE) ================= */
-    .cards-grid {
+    /* ================= GAMES LIST (SEAMLESS DIVIDERS, NO NESTED BOXES) ================= */
+    .items-grid {
       width: 100%;
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 14px;
     }
-    .card {
+    .game-item {
       width: 100%;
       min-width: 0;
-      border-radius: 18px;
-      padding: 14px;
+      padding: 16px;
+      border-bottom: 1px solid var(--border-color);
+      border-right: 1px solid var(--border-color);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
     }
-    .card:hover {
-      border-color: var(--glass-highlight);
+    .game-item:nth-child(3n) {
+      border-right: none;
     }
-    .card-img-wrap {
+    .item-img-wrap {
       width: 100%;
-      height: 175px;
-      border-radius: 14px;
+      height: 185px;
+      border-radius: 12px;
       overflow: hidden;
       margin-bottom: 12px;
-      background: var(--bg-secondary);
-      border: 1px solid var(--glass-border);
+      background: var(--bg-subtle);
     }
-    .card-img {
+    .item-img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
-      transition: transform 0.4s ease;
     }
-    .card:hover .card-img {
-      transform: scale(1.04);
-    }
-    .card-title {
+    .item-title {
       font-size: 1.12rem;
       font-weight: 700;
-      margin-bottom: 11px;
+      margin-bottom: 10px;
       color: var(--text-primary);
-      line-height: 1.3;
     }
+
+    /* FLAT DETAILS LIST (NO CARD INSIDE CARD) */
     .meta-list {
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 7px;
       margin-bottom: 14px;
-      padding: 11px 12px;
-      border-radius: 13px;
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid var(--glass-border);
     }
-    .meta-item {
+    .meta-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 0.85rem;
-      gap: 8px;
+      font-size: 0.87rem;
+      padding-bottom: 5px;
+      border-bottom: 1px dashed var(--border-color);
+    }
+    .meta-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
     }
     .meta-label {
       color: var(--text-secondary);
-      flex-shrink: 0;
     }
     .meta-val {
       font-weight: 600;
       color: var(--text-primary);
       text-align: right;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
     }
 
     /* ================= BUTTONS & 3-STEP TIMER ================= */
     .action-btn {
       width: 100%;
       padding: 12px 16px;
-      border-radius: 14px;
+      border-radius: 12px;
       border: none;
       background: var(--accent-gradient);
       color: #ffffff;
@@ -486,27 +406,24 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      box-shadow: 0 6px 18px var(--accent-glow);
+      box-shadow: 0 5px 15px var(--accent-glow);
       transition: all 0.2s ease;
-    }
-    .action-btn:hover {
-      filter: brightness(1.07);
     }
     .action-btn:active {
       transform: scale(0.97);
     }
     .action-btn:disabled {
-      background: rgba(148, 163, 184, 0.18);
+      background: var(--bg-subtle);
       color: var(--text-secondary);
       box-shadow: none;
       cursor: not-allowed;
-      border: 1px solid var(--glass-border);
+      border: 1px solid var(--border-color);
       transform: none;
     }
     .action-btn.unavailable {
-      background: rgba(244, 63, 94, 0.14);
+      background: var(--danger-bg);
       color: var(--danger);
-      border: 1px solid rgba(244, 63, 94, 0.35);
+      border: 1px solid var(--danger-border);
       box-shadow: none;
     }
 
@@ -520,20 +437,21 @@
       font-size: 0.78rem;
       font-weight: 600;
       color: var(--text-secondary);
-      margin-bottom: 6px;
+      margin-bottom: 5px;
     }
     .step-badge {
       padding: 2px 8px;
       border-radius: 99px;
-      background: rgba(56, 189, 248, 0.15);
+      background: var(--bg-subtle);
       color: var(--accent);
       font-weight: 700;
+      border: 1px solid var(--border-color);
     }
     .step-bar-bg {
       width: 100%;
       height: 6px;
       border-radius: 99px;
-      background: rgba(255, 255, 255, 0.08);
+      background: var(--bg-subtle);
       overflow: hidden;
     }
     .step-bar-fill {
@@ -547,19 +465,19 @@
     /* ================= SOCIAL MEDIA ACCOUNT SECTION ================= */
     .social-section {
       width: 100%;
-      padding: 18px 14px;
-      border-radius: 18px;
+      padding: 18px 16px;
+      border-bottom: 1px solid var(--border-color);
       text-align: center;
     }
     .section-heading {
-      font-size: 1.12rem;
+      font-size: 1.08rem;
       font-weight: 700;
       margin-bottom: 4px;
     }
     .section-sub {
       font-size: 0.82rem;
       color: var(--text-secondary);
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
     .social-grid {
       width: 100%;
@@ -567,31 +485,30 @@
       grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 10px;
     }
-    .social-card {
+    .social-link {
       width: 100%;
       min-width: 0;
       display: flex;
       align-items: center;
       gap: 10px;
-      padding: 11px 12px;
-      border-radius: 14px;
+      padding: 10px 12px;
+      border-radius: 12px;
       text-decoration: none;
       color: var(--text-primary);
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid var(--glass-border);
-      transition: all 0.22s ease;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      transition: background-color 0.2s ease;
     }
-    .social-card:hover {
-      border-color: var(--glass-highlight);
-      background: var(--card-bg-hover);
+    .social-link:hover {
+      background: var(--bg-hover);
     }
-    .social-card:active {
-      transform: scale(0.96);
+    .social-link:active {
+      transform: scale(0.97);
     }
     .social-icon {
       width: 36px;
       height: 36px;
-      border-radius: 10px;
+      border-radius: 9px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -608,7 +525,7 @@
       flex: 1;
     }
     .social-name {
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       font-weight: 700;
       display: block;
       white-space: nowrap;
@@ -624,39 +541,39 @@
       text-overflow: ellipsis;
     }
 
-    /* ================= FOOTER / WARNINGS ================= */
-    .footer-card {
+    /* ================= FOOTER (EDGE-TO-EDGE) ================= */
+    .footer-section {
       width: 100%;
-      padding: 16px 14px;
-      border-radius: 18px;
+      padding: 18px 16px 26px;
       text-align: center;
+      background: var(--bg-subtle);
     }
     .warning-box {
-      background: rgba(244, 63, 94, 0.08);
-      border: 1px solid rgba(244, 63, 94, 0.28);
-      border-radius: 14px;
-      padding: 13px 14px;
+      background: var(--danger-bg);
+      border: 1px solid var(--danger-border);
+      border-radius: 12px;
+      padding: 12px 14px;
       margin-bottom: 14px;
       text-align: left;
     }
     .warning-title {
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       font-weight: 700;
       color: var(--danger);
       display: flex;
       align-items: center;
-      gap: 7px;
-      margin-bottom: 5px;
+      gap: 6px;
+      margin-bottom: 4px;
     }
     .warning-text {
-      font-size: 0.8rem;
+      font-size: 0.79rem;
       color: var(--text-secondary);
-      line-height: 1.5;
+      line-height: 1.48;
     }
     .copyright {
       font-size: 0.82rem;
       color: var(--text-secondary);
-      margin-bottom: 4px;
+      margin-bottom: 3px;
     }
     .owner-tag {
       font-size: 0.92rem;
@@ -666,13 +583,13 @@
       -webkit-text-fill-color: transparent;
     }
 
-    /* ================= ANIMATED CENTER HAMBURGER MODAL ================= */
+    /* ================= CENTER HAMBURGER MODAL ================= */
     .menu-overlay {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.62);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
+      background: rgba(0, 0, 0, 0.55);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
       z-index: 100;
       display: flex;
       align-items: center;
@@ -680,7 +597,7 @@
       padding: 16px;
       opacity: 0;
       visibility: hidden;
-      transition: opacity 0.3s ease, visibility 0.3s ease;
+      transition: opacity 0.28s ease, visibility 0.28s ease;
     }
     .menu-overlay.open {
       opacity: 1;
@@ -689,58 +606,55 @@
     .menu-modal {
       width: 100%;
       max-width: 340px;
-      border-radius: 24px;
-      padding: 20px;
-      transform: scale(0.85) translateY(20px);
+      background: var(--bg-main);
+      border: 1px solid var(--border-color);
+      border-radius: 20px;
+      padding: 18px;
+      transform: scale(0.88);
       opacity: 0;
-      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.3s ease;
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.25s ease;
     }
     .menu-overlay.open .menu-modal {
-      transform: scale(1) translateY(0);
+      transform: scale(1);
       opacity: 1;
     }
     .menu-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
     .menu-title {
-      font-size: 1.05rem;
+      font-size: 1.02rem;
       font-weight: 700;
     }
     .menu-list {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 8px;
     }
     .menu-link {
       width: 100%;
-      padding: 14px 16px;
-      border-radius: 16px;
-      border: 1px solid var(--glass-border);
-      background: rgba(255, 255, 255, 0.04);
+      padding: 13px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-subtle);
       color: var(--text-primary);
-      font-size: 0.95rem;
+      font-size: 0.93rem;
       font-weight: 600;
       text-decoration: none;
       display: flex;
       align-items: center;
       justify-content: space-between;
       cursor: pointer;
-      transition: all 0.22s ease;
-    }
-    .menu-link:hover {
-      background: var(--card-bg-hover);
-      border-color: var(--glass-highlight);
     }
     .menu-link:active {
-      transform: scale(0.96);
+      transform: scale(0.97);
     }
     .menu-link-left {
       display: flex;
       align-items: center;
-      gap: 11px;
+      gap: 10px;
     }
     .menu-arrow {
       width: 18px;
@@ -749,33 +663,39 @@
       flex-shrink: 0;
     }
 
-    /* ================= TOAST NOTIFICATION ================= */
+    /* ================= TOAST POPUP ================= */
     #toast-box {
       position: fixed;
-      bottom: 20px;
+      bottom: 18px;
       left: 50%;
       transform: translateX(-50%) translateY(80px);
       z-index: 200;
-      padding: 11px 20px;
+      background: var(--text-primary);
+      color: var(--bg-main);
+      padding: 10px 18px;
       border-radius: 99px;
-      font-size: 0.86rem;
+      font-size: 0.84rem;
       font-weight: 600;
-      max-width: 90vw;
+      max-width: 92vw;
       text-align: center;
       opacity: 0;
       pointer-events: none;
-      transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+      transition: all 0.32s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
     #toast-box.show {
       transform: translateX(-50%) translateY(0);
       opacity: 1;
     }
 
-    /* ================= MOBILE RESPONSIVE BREAKPOINT ================= */
+    /* ================= MOBILE RESPONSIVE ================= */
     @media (max-width: 767px) {
-      .cards-grid,
+      .items-grid,
       .sk-grid {
         grid-template-columns: 1fr;
+      }
+      .game-item,
+      .sk-item {
+        border-right: none;
       }
       .social-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -785,16 +705,9 @@
 </head>
 <body>
 
-  <!-- Ambient Background Orbs -->
-  <div class="ambient-bg">
-    <div class="orb orb-1"></div>
-    <div class="orb orb-2"></div>
-    <div class="orb orb-3"></div>
-  </div>
-
-  <!-- ================= 1. SKELETON LOADER (EXACT LAYOUT SHAPE) ================= -->
+  <!-- ================= 1. SKELETON LOADER (EDGE-TO-EDGE) ================= -->
   <div id="skeleton-screen">
-    <div class="sk-header glass-board">
+    <div class="sk-header">
       <div class="sk-profile">
         <div class="sk-avatar sk-shimmer"></div>
         <div class="sk-name sk-shimmer"></div>
@@ -805,40 +718,41 @@
       </div>
     </div>
 
-    <div class="sk-tabs sk-shimmer"></div>
+    <div class="sk-tabs">
+      <div class="sk-tab-pill sk-shimmer"></div>
+      <div class="sk-tab-pill sk-shimmer"></div>
+    </div>
 
-    <div class="sk-board glass-board">
-      <div class="sk-grid">
-        <div class="sk-card">
-          <div class="sk-img sk-shimmer"></div>
-          <div class="sk-title sk-shimmer"></div>
-          <div class="sk-line sk-shimmer"></div>
-          <div class="sk-line sk-shimmer"></div>
-          <div class="sk-btn sk-shimmer"></div>
-        </div>
-        <div class="sk-card">
-          <div class="sk-img sk-shimmer"></div>
-          <div class="sk-title sk-shimmer"></div>
-          <div class="sk-line sk-shimmer"></div>
-          <div class="sk-line sk-shimmer"></div>
-          <div class="sk-btn sk-shimmer"></div>
-        </div>
-        <div class="sk-card">
-          <div class="sk-img sk-shimmer"></div>
-          <div class="sk-title sk-shimmer"></div>
-          <div class="sk-line sk-shimmer"></div>
-          <div class="sk-line sk-shimmer"></div>
-          <div class="sk-btn sk-shimmer"></div>
-        </div>
+    <div class="sk-grid">
+      <div class="sk-item">
+        <div class="sk-img sk-shimmer"></div>
+        <div class="sk-title sk-shimmer"></div>
+        <div class="sk-line sk-shimmer"></div>
+        <div class="sk-line sk-shimmer"></div>
+        <div class="sk-btn sk-shimmer"></div>
+      </div>
+      <div class="sk-item">
+        <div class="sk-img sk-shimmer"></div>
+        <div class="sk-title sk-shimmer"></div>
+        <div class="sk-line sk-shimmer"></div>
+        <div class="sk-line sk-shimmer"></div>
+        <div class="sk-btn sk-shimmer"></div>
+      </div>
+      <div class="sk-item">
+        <div class="sk-img sk-shimmer"></div>
+        <div class="sk-title sk-shimmer"></div>
+        <div class="sk-line sk-shimmer"></div>
+        <div class="sk-line sk-shimmer"></div>
+        <div class="sk-btn sk-shimmer"></div>
       </div>
     </div>
   </div>
 
-  <!-- ================= 2. REAL WEBSITE CONTENT ================= -->
-  <div id="app-content" class="page-container">
+  <!-- ================= 2. SINGLE SEAMLESS EDGE-TO-EDGE PAGE ================= -->
+  <div id="app-content" class="main-card">
 
     <!-- TOP HEADER -->
-    <header class="header glass-board">
+    <header class="header">
       <a href="#" class="brand" onclick="switchTab('home'); return false;">
         <!-- 👇 YAHAN APNI PROFILE IMAGE KA HUGGING FACE LINK DAALEIN 👇 -->
         <img
@@ -850,14 +764,22 @@
       </a>
 
       <div class="header-controls">
-        <!-- THEME TOGGLE (MOON / SUN) -->
+        <!-- THEME TOGGLE (DEFAULT WHITE = SUN ICON) -->
         <button class="icon-btn" id="theme-btn" aria-label="Toggle Theme" onclick="toggleTheme()">
           <svg id="theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
           </svg>
         </button>
 
-        <!-- 3-LINES HAMBURGER MENU BUTTON -->
+        <!-- 3-LINES HAMBURGER MENU -->
         <button class="icon-btn" aria-label="Open Menu" onclick="toggleMenu(true)">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
             <line x1="4" y1="7" x2="20" y2="7"></line>
@@ -868,17 +790,17 @@
       </div>
     </header>
 
-    <!-- FULL-WIDTH ALIGNED HOME & DOWNLOAD TABS -->
-    <div class="tabs-bar glass-board">
+    <!-- HOME & DOWNLOAD TABS -->
+    <div class="tabs-bar">
       <button class="tab-btn active" id="tab-home-btn" onclick="switchTab('home')">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
           <polyline points="9 22 9 12 15 12 15 22"></polyline>
         </svg>
         <span>Home</span>
       </button>
       <button class="tab-btn" id="tab-download-btn" onclick="switchTab('download')">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
           <polyline points="7 10 12 15 17 10"></polyline>
           <line x1="12" y1="15" x2="12" y2="3"></line>
@@ -887,378 +809,374 @@
       </button>
     </div>
 
-    <!-- UNIFIED MAIN GLASS BOARD (KEEPS ALL INNER CARDS TOGETHER & ALIGNED) -->
-    <main class="unified-board glass-board">
+    <!-- ================================================================= -->
+    <!--                          HOME TAB SECTION                         -->
+    <!-- ================================================================= -->
+    <section id="section-home" class="tab-section active">
+      <div class="items-grid">
 
-      <!-- ================================================================= -->
-      <!--                          HOME TAB SECTION                         -->
-      <!-- ================================================================= -->
-      <section id="section-home" class="tab-section active">
-        <div class="cards-grid">
-
-          <!-- 👇 HOME GAME CARD 1 👇 -->
-          <div class="card glass-card">
-            <div>
-              <div class="card-img-wrap">
-                <!-- YAHAN GAME 1 IMAGE LINK DAALEIN (HUGGING FACE) -->
-                <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=800&q=80" alt="Game 1" class="card-img" />
+        <!-- 👇 HOME GAME 1 👇 -->
+        <div class="game-item">
+          <div>
+            <div class="item-img-wrap">
+              <!-- YAHAN GAME 1 IMAGE LINK DAALEIN (HUGGING FACE) -->
+              <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=800&q=80" alt="Game 1" class="item-img" />
+            </div>
+            <!-- YAHAN GAME 1 DETAILS CHANGE KAREIN -->
+            <h2 class="item-title">BGMI / PUBG Mobile Pro</h2>
+            <div class="meta-list">
+              <div class="meta-row">
+                <span class="meta-label">Version</span>
+                <span class="meta-val">v3.5.0</span>
               </div>
-              <!-- YAHAN GAME 1 DETAILS CHANGE KAREIN -->
-              <h2 class="card-title">BGMI / PUBG Mobile Pro</h2>
-              <div class="meta-list">
-                <div class="meta-item">
-                  <span class="meta-label">Version</span>
-                  <span class="meta-val">v3.5.0</span>
-                </div>
-                <div class="meta-item">
-                  <span class="meta-label">Latest Update</span>
-                  <span class="meta-val">Nov 2026</span>
-                </div>
-                <div class="meta-item">
-                  <span class="meta-label">Game Size</span>
-                  <span class="meta-val">940 MB</span>
-                </div>
+              <div class="meta-row">
+                <span class="meta-label">Latest Update</span>
+                <span class="meta-val">Nov 2026</span>
+              </div>
+              <div class="meta-row">
+                <span class="meta-label">Game Size</span>
+                <span class="meta-val">940 MB</span>
               </div>
             </div>
-            <!-- YAHAN GAME 1 KA LINK DAALEIN -->
-            <a href="https://huggingface.co/" target="_blank" rel="noopener" class="action-btn">
-              <span>Game Link</span>
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
-                <polyline points="15 3 21 3 21 9"></polyline>
-                <line x1="10" y1="14" x2="21" y2="3"></line>
-              </svg>
-            </a>
           </div>
-
-          <!-- 👇 HOME GAME CARD 2 👇 -->
-          <div class="card glass-card">
-            <div>
-              <div class="card-img-wrap">
-                <!-- YAHAN GAME 2 IMAGE LINK DAALEIN (HUGGING FACE) -->
-                <img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=800&q=80" alt="Game 2" class="card-img" />
-              </div>
-              <!-- YAHAN GAME 2 DETAILS CHANGE KAREIN -->
-              <h2 class="card-title">Free Fire Max Ultra</h2>
-              <div class="meta-list">
-                <div class="meta-item">
-                  <span class="meta-label">Version</span>
-                  <span class="meta-val">v2.108.1</span>
-                </div>
-                <div class="meta-item">
-                  <span class="meta-label">Latest Update</span>
-                  <span class="meta-val">Nov 2026</span>
-                </div>
-                <div class="meta-item">
-                  <span class="meta-label">Game Size</span>
-                  <span class="meta-val">620 MB</span>
-                </div>
-              </div>
-            </div>
-            <!-- YAHAN GAME 2 KA LINK DAALEIN -->
-            <a href="https://huggingface.co/" target="_blank" rel="noopener" class="action-btn">
-              <span>Game Link</span>
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
-                <polyline points="15 3 21 3 21 9"></polyline>
-                <line x1="10" y1="14" x2="21" y2="3"></line>
-              </svg>
-            </a>
-          </div>
-
-          <!-- 👇 HOME GAME CARD 3 👇 -->
-          <div class="card glass-card">
-            <div>
-              <div class="card-img-wrap">
-                <!-- YAHAN GAME 3 IMAGE LINK DAALEIN (HUGGING FACE) -->
-                <img src="https://images.unsplash.com/photo-1552820728-8b83bb6b773f?auto=format&fit=crop&w=800&q=80" alt="Game 3" class="card-img" />
-              </div>
-              <!-- YAHAN GAME 3 DETAILS CHANGE KAREIN -->
-              <h2 class="card-title">GTA Vice City Next-Gen</h2>
-              <div class="meta-list">
-                <div class="meta-item">
-                  <span class="meta-label">Version</span>
-                  <span class="meta-val">v1.12.4</span>
-                </div>
-                <div class="meta-item">
-                  <span class="meta-label">Latest Update</span>
-                  <span class="meta-val">Nov 2026</span>
-                </div>
-                <div class="meta-item">
-                  <span class="meta-label">Game Size</span>
-                  <span class="meta-val">1.4 GB</span>
-                </div>
-              </div>
-            </div>
-            <!-- YAHAN GAME 3 KA LINK DAALEIN -->
-            <a href="https://huggingface.co/" target="_blank" rel="noopener" class="action-btn">
-              <span>Game Link</span>
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
-                <polyline points="15 3 21 3 21 9"></polyline>
-                <line x1="10" y1="14" x2="21" y2="3"></line>
-              </svg>
-            </a>
-          </div>
-
+          <!-- YAHAN GAME 1 KA LINK DAALEIN -->
+          <a href="https://huggingface.co/" target="_blank" rel="noopener" class="action-btn">
+            <span>Game Link</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+              <polyline points="15 3 21 3 21 9"></polyline>
+              <line x1="10" y1="14" x2="21" y2="3"></line>
+            </svg>
+          </a>
         </div>
 
-        <!-- SOCIAL MEDIA ACCOUNT SECTION (HOME ONLY) -->
-        <div id="social-media-section" class="social-section glass-card">
-          <h3 class="section-heading">Social Media Account</h3>
-          <p class="section-sub">Follow official channels for instant updates, files & community announcements</p>
+        <!-- 👇 HOME GAME 2 👇 -->
+        <div class="game-item">
+          <div>
+            <div class="item-img-wrap">
+              <!-- YAHAN GAME 2 IMAGE LINK DAALEIN (HUGGING FACE) -->
+              <img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=800&q=80" alt="Game 2" class="item-img" />
+            </div>
+            <!-- YAHAN GAME 2 DETAILS CHANGE KAREIN -->
+            <h2 class="item-title">Free Fire Max Ultra</h2>
+            <div class="meta-list">
+              <div class="meta-row">
+                <span class="meta-label">Version</span>
+                <span class="meta-val">v2.108.1</span>
+              </div>
+              <div class="meta-row">
+                <span class="meta-label">Latest Update</span>
+                <span class="meta-val">Nov 2026</span>
+              </div>
+              <div class="meta-row">
+                <span class="meta-label">Game Size</span>
+                <span class="meta-val">620 MB</span>
+              </div>
+            </div>
+          </div>
+          <!-- YAHAN GAME 2 KA LINK DAALEIN -->
+          <a href="https://huggingface.co/" target="_blank" rel="noopener" class="action-btn">
+            <span>Game Link</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+              <polyline points="15 3 21 3 21 9"></polyline>
+              <line x1="10" y1="14" x2="21" y2="3"></line>
+            </svg>
+          </a>
+        </div>
 
-          <div class="social-grid">
-            <!-- 1. Instagram -->
-            <a href="https://www.instagram.com/with_hashim27?evlk=bGxpem9ocW1xMnJi" target="_blank" rel="noopener" class="social-card">
-              <div class="social-icon ig">
-                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                  <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
-                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
-                  <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
-                </svg>
+        <!-- 👇 HOME GAME 3 👇 -->
+        <div class="game-item">
+          <div>
+            <div class="item-img-wrap">
+              <!-- YAHAN GAME 3 IMAGE LINK DAALEIN (HUGGING FACE) -->
+              <img src="https://images.unsplash.com/photo-1552820728-8b83bb6b773f?auto=format&fit=crop&w=800&q=80" alt="Game 3" class="item-img" />
+            </div>
+            <!-- YAHAN GAME 3 DETAILS CHANGE KAREIN -->
+            <h2 class="item-title">GTA Vice City Next-Gen</h2>
+            <div class="meta-list">
+              <div class="meta-row">
+                <span class="meta-label">Version</span>
+                <span class="meta-val">v1.12.4</span>
               </div>
-              <div class="social-info">
-                <span class="social-name">Instagram</span>
-                <span class="social-handle">@with_hashim27</span>
+              <div class="meta-row">
+                <span class="meta-label">Latest Update</span>
+                <span class="meta-val">Nov 2026</span>
               </div>
-            </a>
+              <div class="meta-row">
+                <span class="meta-label">Game Size</span>
+                <span class="meta-val">1.4 GB</span>
+              </div>
+            </div>
+          </div>
+          <!-- YAHAN GAME 3 KA LINK DAALEIN -->
+          <a href="https://huggingface.co/" target="_blank" rel="noopener" class="action-btn">
+            <span>Game Link</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+              <polyline points="15 3 21 3 21 9"></polyline>
+              <line x1="10" y1="14" x2="21" y2="3"></line>
+            </svg>
+          </a>
+        </div>
 
-            <!-- 2. YouTube -->
-            <a href="https://www.youtube.com/@uniquegamer027" target="_blank" rel="noopener" class="social-card">
-              <div class="social-icon yt">
-                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"></path>
-                  <polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"></polygon>
-                </svg>
-              </div>
-              <div class="social-info">
-                <span class="social-name">YouTube</span>
-                <span class="social-handle">@uniquegamer027</span>
-              </div>
-            </a>
+      </div>
 
-            <!-- 3. Telegram -->
-            <a href="https://t.me/uniquearmy00" target="_blank" rel="noopener" class="social-card">
-              <div class="social-icon tg">
-                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                  <line x1="22" y1="2" x2="11" y2="13"></line>
-                  <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
-                </svg>
-              </div>
-              <div class="social-info">
-                <span class="social-name">Telegram</span>
-                <span class="social-handle">@uniquearmy00</span>
-              </div>
-            </a>
+      <!-- SOCIAL MEDIA ACCOUNT SECTION (HOME ONLY) -->
+      <div id="social-media-section" class="social-section">
+        <h3 class="section-heading">Social Media Account</h3>
+        <p class="section-sub">Follow official channels for instant updates, files & community announcements</p>
 
-            <!-- 4. Snapchat -->
-            <a href="https://www.snapchat.com/add/ganaie_hashim00?share_id=5X4gvCJLngQ&locale=en-US" target="_blank" rel="noopener" class="social-card">
-              <div class="social-icon sc">
-                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M12 3c-3.2 0-5.5 2.4-5.5 5.7 0 1.2.3 2.3.3 2.8 0 .4-.4.7-1.1.9-.6.2-1 .5-1 .9 0 .5.6.8 1.4 1 .3.1.6.3.5.7-.3 1.2-1.4 2.2-2.9 2.6-.3.1-.5.3-.5.6 0 .5.7.9 1.9 1.1 1 .2 1.6.8 2.2 1.3.7.6 1.6 1 2.7 1s2-.4 2.7-1c.6-.5 1.2-1.1 2.2-1.3 1.2-.2 1.9-.6 1.9-1.1 0-.3-.2-.5-.5-.6-1.5-.4-2.6-1.4-2.9-2.6-.1-.4.2-.6.5-.7.8-.2 1.4-.5 1.4-1 0-.4-.4-.7-1-.9-.7-.2-1.1-.5-1.1-.9 0-.5.3-1.6.3-2.8C17.5 5.4 15.2 3 12 3z"></path>
-                </svg>
+        <div class="social-grid">
+          <!-- 1. Instagram -->
+          <a href="https://www.instagram.com/with_hashim27?evlk=bGxpem9ocW1xMnJi" target="_blank" rel="noopener" class="social-link">
+            <div class="social-icon ig">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+              </svg>
+            </div>
+            <div class="social-info">
+              <span class="social-name">Instagram</span>
+              <span class="social-handle">@with_hashim27</span>
+            </div>
+          </a>
+
+          <!-- 2. YouTube -->
+          <a href="https://www.youtube.com/@uniquegamer027" target="_blank" rel="noopener" class="social-link">
+            <div class="social-icon yt">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"></path>
+                <polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"></polygon>
+              </svg>
+            </div>
+            <div class="social-info">
+              <span class="social-name">YouTube</span>
+              <span class="social-handle">@uniquegamer027</span>
+            </div>
+          </a>
+
+          <!-- 3. Telegram -->
+          <a href="https://t.me/uniquearmy00" target="_blank" rel="noopener" class="social-link">
+            <div class="social-icon tg">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="22" y1="2" x2="11" y2="13"></line>
+                <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+              </svg>
+            </div>
+            <div class="social-info">
+              <span class="social-name">Telegram</span>
+              <span class="social-handle">@uniquearmy00</span>
+            </div>
+          </a>
+
+          <!-- 4. Snapchat -->
+          <a href="https://www.snapchat.com/add/ganaie_hashim00?share_id=5X4gvCJLngQ&locale=en-US" target="_blank" rel="noopener" class="social-link">
+            <div class="social-icon sc">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3c-3.2 0-5.5 2.4-5.5 5.7 0 1.2.3 2.3.3 2.8 0 .4-.4.7-1.1.9-.6.2-1 .5-1 .9 0 .5.6.8 1.4 1 .3.1.6.3.5.7-.3 1.2-1.4 2.2-2.9 2.6-.3.1-.5.3-.5.6 0 .5.7.9 1.9 1.1 1 .2 1.6.8 2.2 1.3.7.6 1.6 1 2.7 1s2-.4 2.7-1c.6-.5 1.2-1.1 2.2-1.3 1.2-.2 1.9-.6 1.9-1.1 0-.3-.2-.5-.5-.6-1.5-.4-2.6-1.4-2.9-2.6-.1-.4.2-.6.5-.7.8-.2 1.4-.5 1.4-1 0-.4-.4-.7-1-.9-.7-.2-1.1-.5-1.1-.9 0-.5.3-1.6.3-2.8C17.5 5.4 15.2 3 12 3z"></path>
+              </svg>
+            </div>
+            <div class="social-info">
+              <span class="social-name">Snapchat</span>
+              <span class="social-handle">ganaie_hashim00</span>
+            </div>
+          </a>
+        </div>
+      </div>
+
+      <!-- FOOTER (HOME) -->
+      <footer class="footer-section">
+        <div class="warning-box">
+          <div class="warning-title">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+              <line x1="12" y1="9" x2="12" y2="13"></line>
+              <line x1="12" y1="17" x2="12.01" y2="17"></line>
+            </svg>
+            <span>Important Notice & Disclaimer</span>
+          </div>
+          <p class="warning-text">
+            All files and resources shared on this portal are strictly for educational and testing purposes. Make sure to verify device compatibility before installing. Do not re-upload direct links without permission.
+          </p>
+        </div>
+        <p class="copyright">© 2026 All Rights Reserved.</p>
+        <p class="owner-tag">@Ganaie Hashim</p>
+      </footer>
+    </section>
+
+    <!-- ================================================================= -->
+    <!--                        DOWNLOAD TAB SECTION                       -->
+    <!-- ================================================================= -->
+    <section id="section-download" class="tab-section">
+      <div class="items-grid">
+
+        <!-- 👇 DOWNLOAD FILE 1 👇 -->
+        <div class="game-item">
+          <div>
+            <div class="item-img-wrap">
+              <!-- YAHAN DOWNLOAD FILE 1 IMAGE LINK DAALEIN (HUGGING FACE) -->
+              <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=800&q=80" alt="File 1" class="item-img" />
+            </div>
+            <!-- YAHAN DOWNLOAD FILE 1 DETAILS CHANGE KAREIN -->
+            <h2 class="item-title">BGMI / PUBG Config Pack</h2>
+            <div class="meta-list">
+              <div class="meta-row">
+                <span class="meta-label">File Name</span>
+                <span class="meta-val">GH_Pro_Pack_v3.5.zip</span>
               </div>
-              <div class="social-info">
-                <span class="social-name">Snapchat</span>
-                <span class="social-handle">ganaie_hashim00</span>
+              <div class="meta-row">
+                <span class="meta-label">File Size</span>
+                <span class="meta-val">48.5 MB</span>
               </div>
-            </a>
+              <div class="meta-row">
+                <span class="meta-label">Upload Date</span>
+                <span class="meta-val">30 Nov 2026</span>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div class="step-box">
+              <div class="step-header">
+                <span class="step-status-text">Unlock Progress</span>
+                <span class="step-badge">Setup 0/3</span>
+              </div>
+              <div class="step-bar-bg">
+                <div class="step-bar-fill"></div>
+              </div>
+            </div>
+            <!-- 👇 YAHAN data-download-link MEIN APNA HUGGING FACE FILE LINK DAALEIN 👇 -->
+            <button
+              class="action-btn download-trigger"
+              data-download-link="https://huggingface.co/datasets/huggingface/brand-assets/resolve/main/hf-logo.svg"
+              onclick="handleDownloadClick(this)"
+            >
+              <span>Download File</span>
+            </button>
           </div>
         </div>
 
-        <!-- FOOTER (HOME) -->
-        <footer class="footer-card glass-card">
-          <div class="warning-box">
-            <div class="warning-title">
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
-                <line x1="12" y1="9" x2="12" y2="13"></line>
-                <line x1="12" y1="17" x2="12.01" y2="17"></line>
-              </svg>
-              <span>Important Notice & Disclaimer</span>
+        <!-- 👇 DOWNLOAD FILE 2 👇 -->
+        <div class="game-item">
+          <div>
+            <div class="item-img-wrap">
+              <!-- YAHAN DOWNLOAD FILE 2 IMAGE LINK DAALEIN (HUGGING FACE) -->
+              <img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=800&q=80" alt="File 2" class="item-img" />
             </div>
-            <p class="warning-text">
-              All files and resources shared on this portal are strictly for educational and testing purposes. Make sure to verify device compatibility before installing. Do not re-upload direct links without permission.
-            </p>
-          </div>
-          <p class="copyright">© 2026 All Rights Reserved.</p>
-          <p class="owner-tag">@Ganaie Hashim</p>
-        </footer>
-      </section>
-
-      <!-- ================================================================= -->
-      <!--                        DOWNLOAD TAB SECTION                       -->
-      <!-- ================================================================= -->
-      <section id="section-download" class="tab-section">
-        <div class="cards-grid">
-
-          <!-- 👇 DOWNLOAD FILE CARD 1 👇 -->
-          <div class="card glass-card">
-            <div>
-              <div class="card-img-wrap">
-                <!-- YAHAN DOWNLOAD FILE 1 IMAGE LINK DAALEIN (HUGGING FACE) -->
-                <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=800&q=80" alt="File 1" class="card-img" />
+            <!-- YAHAN DOWNLOAD FILE 2 DETAILS CHANGE KAREIN -->
+            <h2 class="item-title">FF Max Ultra Graphics File</h2>
+            <div class="meta-list">
+              <div class="meta-row">
+                <span class="meta-label">File Name</span>
+                <span class="meta-val">FF_Ultra_HD_2026.zip</span>
               </div>
-              <!-- YAHAN DOWNLOAD FILE 1 DETAILS CHANGE KAREIN -->
-              <h2 class="card-title">BGMI / PUBG Config Pack</h2>
-              <div class="meta-list">
-                <div class="meta-item">
-                  <span class="meta-label">File Name</span>
-                  <span class="meta-val">GH_Pro_Pack_v3.5.zip</span>
-                </div>
-                <div class="meta-item">
-                  <span class="meta-label">File Size</span>
-                  <span class="meta-val">48.5 MB</span>
-                </div>
-                <div class="meta-item">
-                  <span class="meta-label">Upload Date</span>
-                  <span class="meta-val">30 Nov 2026</span>
-                </div>
+              <div class="meta-row">
+                <span class="meta-label">File Size</span>
+                <span class="meta-val">32.0 MB</span>
               </div>
-            </div>
-
-            <div>
-              <div class="step-box">
-                <div class="step-header">
-                  <span class="step-status-text">Unlock Progress</span>
-                  <span class="step-badge">Setup 0/3</span>
-                </div>
-                <div class="step-bar-bg">
-                  <div class="step-bar-fill"></div>
-                </div>
+              <div class="meta-row">
+                <span class="meta-label">Upload Date</span>
+                <span class="meta-val">28 Nov 2026</span>
               </div>
-              <!-- 👇 YAHAN data-download-link MEIN APNA HUGGING FACE FILE LINK DAALEIN 👇 -->
-              <button
-                class="action-btn download-trigger"
-                data-download-link="https://huggingface.co/datasets/huggingface/brand-assets/resolve/main/hf-logo.svg"
-                onclick="handleDownloadClick(this)"
-              >
-                <span>Download File</span>
-              </button>
             </div>
           </div>
 
-          <!-- 👇 DOWNLOAD FILE CARD 2 👇 -->
-          <div class="card glass-card">
-            <div>
-              <div class="card-img-wrap">
-                <!-- YAHAN DOWNLOAD FILE 2 IMAGE LINK DAALEIN (HUGGING FACE) -->
-                <img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=800&q=80" alt="File 2" class="card-img" />
+          <div>
+            <div class="step-box">
+              <div class="step-header">
+                <span class="step-status-text">Unlock Progress</span>
+                <span class="step-badge">Setup 0/3</span>
               </div>
-              <!-- YAHAN DOWNLOAD FILE 2 DETAILS CHANGE KAREIN -->
-              <h2 class="card-title">FF Max Ultra Graphics File</h2>
-              <div class="meta-list">
-                <div class="meta-item">
-                  <span class="meta-label">File Name</span>
-                  <span class="meta-val">FF_Ultra_HD_2026.zip</span>
-                </div>
-                <div class="meta-item">
-                  <span class="meta-label">File Size</span>
-                  <span class="meta-val">32.0 MB</span>
-                </div>
-                <div class="meta-item">
-                  <span class="meta-label">Upload Date</span>
-                  <span class="meta-val">28 Nov 2026</span>
-                </div>
+              <div class="step-bar-bg">
+                <div class="step-bar-fill"></div>
               </div>
             </div>
-
-            <div>
-              <div class="step-box">
-                <div class="step-header">
-                  <span class="step-status-text">Unlock Progress</span>
-                  <span class="step-badge">Setup 0/3</span>
-                </div>
-                <div class="step-bar-bg">
-                  <div class="step-bar-fill"></div>
-                </div>
-              </div>
-              <!-- 👇 YAHAN data-download-link MEIN APNA HUGGING FACE FILE LINK DAALEIN 👇 -->
-              <button
-                class="action-btn download-trigger"
-                data-download-link="https://huggingface.co/datasets/huggingface/brand-assets/resolve/main/hf-logo.svg"
-                onclick="handleDownloadClick(this)"
-              >
-                <span>Download File</span>
-              </button>
-            </div>
+            <!-- 👇 YAHAN data-download-link MEIN APNA HUGGING FACE FILE LINK DAALEIN 👇 -->
+            <button
+              class="action-btn download-trigger"
+              data-download-link="https://huggingface.co/datasets/huggingface/brand-assets/resolve/main/hf-logo.svg"
+              onclick="handleDownloadClick(this)"
+            >
+              <span>Download File</span>
+            </button>
           </div>
-
-          <!-- 👇 DOWNLOAD FILE CARD 3 (EMPTY LINK = "File Not Available") 👇 -->
-          <div class="card glass-card">
-            <div>
-              <div class="card-img-wrap">
-                <!-- YAHAN DOWNLOAD FILE 3 IMAGE LINK DAALEIN (HUGGING FACE) -->
-                <img src="https://images.unsplash.com/photo-1552820728-8b83bb6b773f?auto=format&fit=crop&w=800&q=80" alt="File 3" class="card-img" />
-              </div>
-              <!-- YAHAN DOWNLOAD FILE 3 DETAILS CHANGE KAREIN -->
-              <h2 class="card-title">GTA Vice City Mod Patch</h2>
-              <div class="meta-list">
-                <div class="meta-item">
-                  <span class="meta-label">File Name</span>
-                  <span class="meta-val">GTA_VC_Remaster.zip</span>
-                </div>
-                <div class="meta-item">
-                  <span class="meta-label">File Size</span>
-                  <span class="meta-val">215 MB</span>
-                </div>
-                <div class="meta-item">
-                  <span class="meta-label">Upload Date</span>
-                  <span class="meta-val">Pending</span>
-                </div>
-              </div>
-            </div>
-
-            <div>
-              <div class="step-box">
-                <div class="step-header">
-                  <span class="step-status-text">Unlock Progress</span>
-                  <span class="step-badge">Setup 0/3</span>
-                </div>
-                <div class="step-bar-bg">
-                  <div class="step-bar-fill"></div>
-                </div>
-              </div>
-              <!-- 👇 YAHAN data-download-link="" KHALI HAI, ISLIYE AUTOMATIC "File Not Available" DIKHEGA 👇 -->
-              <button
-                class="action-btn download-trigger"
-                data-download-link=""
-                onclick="handleDownloadClick(this)"
-              >
-                <span>Download File</span>
-              </button>
-            </div>
-          </div>
-
         </div>
 
-        <!-- FOOTER (DOWNLOAD TAB - NO SOCIAL MEDIA LINKS HERE) -->
-        <footer class="footer-card glass-card">
-          <div class="warning-box">
-            <div class="warning-title">
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
-                <line x1="12" y1="9" x2="12" y2="13"></line>
-                <line x1="12" y1="17" x2="12.01" y2="17"></line>
-              </svg>
-              <span>Important Download Instructions</span>
+        <!-- 👇 DOWNLOAD FILE 3 (EMPTY LINK = "File Not Available") 👇 -->
+        <div class="game-item">
+          <div>
+            <div class="item-img-wrap">
+              <!-- YAHAN DOWNLOAD FILE 3 IMAGE LINK DAALEIN (HUGGING FACE) -->
+              <img src="https://images.unsplash.com/photo-1552820728-8b83bb6b773f?auto=format&fit=crop&w=800&q=80" alt="File 3" class="item-img" />
             </div>
-            <p class="warning-text">
-              Complete all 3 unlock steps (20s wait → 10s wait → Final Download) to start your direct file download from Hugging Face servers. Do not refresh or close the tab while the timer is active.
-            </p>
+            <!-- YAHAN DOWNLOAD FILE 3 DETAILS CHANGE KAREIN -->
+            <h2 class="item-title">GTA Vice City Mod Patch</h2>
+            <div class="meta-list">
+              <div class="meta-row">
+                <span class="meta-label">File Name</span>
+                <span class="meta-val">GTA_VC_Remaster.zip</span>
+              </div>
+              <div class="meta-row">
+                <span class="meta-label">File Size</span>
+                <span class="meta-val">215 MB</span>
+              </div>
+              <div class="meta-row">
+                <span class="meta-label">Upload Date</span>
+                <span class="meta-val">Pending</span>
+              </div>
+            </div>
           </div>
-          <p class="copyright">© 2026 All Rights Reserved.</p>
-          <p class="owner-tag">@Ganaie Hashim</p>
-        </footer>
-      </section>
 
-    </main>
+          <div>
+            <div class="step-box">
+              <div class="step-header">
+                <span class="step-status-text">Unlock Progress</span>
+                <span class="step-badge">Setup 0/3</span>
+              </div>
+              <div class="step-bar-bg">
+                <div class="step-bar-fill"></div>
+              </div>
+            </div>
+            <!-- 👇 YAHAN data-download-link="" KHALI HAI, ISLIYE AUTOMATIC "File Not Available" DIKHEGA 👇 -->
+            <button
+              class="action-btn download-trigger"
+              data-download-link=""
+              onclick="handleDownloadClick(this)"
+            >
+              <span>Download File</span>
+            </button>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- FOOTER (DOWNLOAD TAB - NO SOCIAL MEDIA LINKS) -->
+      <footer class="footer-section">
+        <div class="warning-box">
+          <div class="warning-title">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+              <line x1="12" y1="9" x2="12" y2="13"></line>
+              <line x1="12" y1="17" x2="12.01" y2="17"></line>
+            </svg>
+            <span>Important Download Instructions</span>
+          </div>
+          <p class="warning-text">
+            Complete all 3 unlock steps (20s wait → 10s wait → Final Download) to start your direct file download from Hugging Face servers. Do not refresh or close the tab while the timer is active.
+          </p>
+        </div>
+        <p class="copyright">© 2026 All Rights Reserved.</p>
+        <p class="owner-tag">@Ganaie Hashim</p>
+      </footer>
+    </section>
+
   </div>
 
   <!-- ================= 3. ANIMATED CENTER HAMBURGER MENU ================= -->
   <div id="menu-overlay" class="menu-overlay" onclick="handleOverlayClick(event)">
-    <div class="menu-modal glass-board">
+    <div class="menu-modal">
       <div class="menu-top">
         <span class="menu-title">Main Menu</span>
         <button class="icon-btn" aria-label="Close Menu" onclick="toggleMenu(false)">
@@ -1273,7 +1191,7 @@
         <!-- Option 1: Home -->
         <button class="menu-link" onclick="menuGoHome()">
           <span class="menu-link-left">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
               <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
               <polyline points="9 22 9 12 15 12 15 22"></polyline>
             </svg>
@@ -1288,7 +1206,7 @@
         <!-- Option 2: Social Media -->
         <button class="menu-link" onclick="menuGoSocial()">
           <span class="menu-link-left">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
               <circle cx="18" cy="5" r="3"></circle>
               <circle cx="6" cy="12" r="3"></circle>
               <circle cx="18" cy="19" r="3"></circle>
@@ -1303,7 +1221,7 @@
           </svg>
         </button>
 
-        <!-- Option 3: Help & Support (Same Crisp SVG Arrow) -->
+        <!-- Option 3: Help & Support -->
         <a
           href="https://www.instagram.com/with_hashim27?evlk=bGxpem9ocW1xMnJi"
           target="_blank"
@@ -1312,7 +1230,7 @@
           onclick="toggleMenu(false)"
         >
           <span class="menu-link-left">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
               <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
             </svg>
             <span>Help & Support</span>
@@ -1326,14 +1244,14 @@
     </div>
   </div>
 
-  <!-- ================= 4. TOAST NOTIFICATION POPUP ================= -->
-  <div id="toast-box" class="glass-board">
+  <!-- ================= 4. TOAST NOTIFICATION ================= -->
+  <div id="toast-box">
     <span id="toast-msg">Notification</span>
   </div>
 
   <!-- ================= JAVASCRIPT LOGIC ================= -->
   <script>
-    /* 1. SMART SKELETON LOADER & ASSET CHECK */
+    /* 1. SMART SKELETON LOADER */
     window.addEventListener("DOMContentLoaded", () => {
       initDownloadButtons();
 
@@ -1346,7 +1264,7 @@
         });
       });
 
-      const minWait = new Promise((res) => setTimeout(res, 950));
+      const minWait = new Promise((res) => setTimeout(res, 900));
 
       Promise.all([...imagePromises, minWait]).then(() => {
         const skeleton = document.getElementById("skeleton-screen");
@@ -1361,17 +1279,21 @@
               appContent.classList.add("visible");
             });
           });
-        }, 400);
+        }, 380);
       });
     });
 
-    /* 2. DARK / LIGHT THEME TOGGLE */
+    /* 2. LIGHT (DEFAULT) / DARK THEME TOGGLE */
     function toggleTheme() {
       const html = document.documentElement;
       const icon = document.getElementById("theme-icon");
       const current = html.getAttribute("data-theme");
 
-      if (current === "dark") {
+      if (current === "light") {
+        html.setAttribute("data-theme", "dark");
+        icon.innerHTML = `<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>`;
+        showToast("🌙 Dark Theme Activated");
+      } else {
         html.setAttribute("data-theme", "light");
         icon.innerHTML = `
           <circle cx="12" cy="12" r="5"></circle>
@@ -1384,15 +1306,11 @@
           <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
           <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
         `;
-        showToast("☀️ Light Theme Activated");
-      } else {
-        html.setAttribute("data-theme", "dark");
-        icon.innerHTML = `<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>`;
-        showToast("🌙 Dark Theme Activated");
+        showToast("☀️ White Theme Activated");
       }
     }
 
-    /* 3. TAB SWITCHING (HOME / DOWNLOAD) */
+    /* 3. TAB SWITCHING */
     function switchTab(tabName) {
       const homeSection = document.getElementById("section-home");
       const downloadSection = document.getElementById("section-download");
@@ -1412,7 +1330,7 @@
       }
     }
 
-    /* 4. CENTER ANIMATED HAMBURGER MENU */
+    /* 4. CENTER HAMBURGER MENU */
     function toggleMenu(open) {
       const overlay = document.getElementById("menu-overlay");
       if (open) {
@@ -1442,7 +1360,7 @@
         if (socialEl) {
           socialEl.scrollIntoView({ behavior: "smooth", block: "center" });
         }
-      }, 220);
+      }, 200);
     }
 
     /* 5. INITIALIZE DOWNLOAD BUTTONS */
@@ -1450,9 +1368,9 @@
       const buttons = document.querySelectorAll(".download-trigger");
       buttons.forEach((btn) => {
         const link = (btn.getAttribute("data-download-link") || "").trim();
-        const card = btn.closest(".card");
-        const badge = card.querySelector(".step-badge");
-        const statusText = card.querySelector(".step-status-text");
+        const item = btn.closest(".game-item");
+        const badge = item.querySelector(".step-badge");
+        const statusText = item.querySelector(".step-status-text");
 
         if (!link) {
           btn.classList.add("unavailable");
@@ -1478,10 +1396,10 @@
       if (btn.dataset.busy === "true") return;
 
       const currentStep = parseInt(btn.dataset.step || "0", 10);
-      const card = btn.closest(".card");
-      const badge = card.querySelector(".step-badge");
-      const statusText = card.querySelector(".step-status-text");
-      const barFill = card.querySelector(".step-bar-fill");
+      const item = btn.closest(".game-item");
+      const badge = item.querySelector(".step-badge");
+      const statusText = item.querySelector(".step-status-text");
+      const barFill = item.querySelector(".step-bar-fill");
 
       if (currentStep === 0) {
         runCountdown(btn, 20, "Step 1/3: Verifying Server...", () => {
@@ -1529,8 +1447,8 @@
     }
 
     function runCountdown(btn, seconds, waitingLabel, onFinish) {
-      const card = btn.closest(".card");
-      const statusText = card.querySelector(".step-status-text");
+      const item = btn.closest(".game-item");
+      const statusText = item.querySelector(".step-status-text");
 
       btn.dataset.busy = "true";
       btn.disabled = true;
@@ -1552,7 +1470,7 @@
       }, 1000);
     }
 
-    /* 7. TOAST POPUP HELPER */
+    /* 7. TOAST POPUP */
     let toastTimeout;
     function showToast(message) {
       const toast = document.getElementById("toast-box");
@@ -1563,7 +1481,7 @@
       clearTimeout(toastTimeout);
       toastTimeout = setTimeout(() => {
         toast.classList.remove("show");
-      }, 3000);
+      }, 2800);
     }
   </script>
 </body>
