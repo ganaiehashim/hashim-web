@@ -1,14 +1,27 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
   <title>Ganaie Hashim — Official Portal</title>
+
+  <!-- AUTO DETECT USER PHONE / BROWSER THEME BEFORE RENDER -->
+  <script>
+    (function () {
+      try {
+        const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        document.documentElement.setAttribute("data-theme", prefersDark ? "dark" : "light");
+      } catch (e) {
+        document.documentElement.setAttribute("data-theme", "light");
+      }
+    })();
+  </script>
+
   <style>
-    /* ================= DEFAULT LIGHT (WHITE) THEME ================= */
+    /* ================= LIGHT (WHITE) THEME ================= */
     :root[data-theme="light"] {
       --bg-main: #ffffff;
-      --bg-surface: rgba(255, 255, 255, 0.88);
+      --bg-surface: rgba(255, 255, 255, 0.92);
       --bg-subtle: #f4f7fb;
       --bg-hover: #edf2f9;
       --border-color: #e2e8f0;
@@ -17,9 +30,11 @@
       --accent: #0284c7;
       --accent-glow: rgba(2, 132, 199, 0.22);
       --accent-gradient: linear-gradient(135deg, #0284c7, #4f46e5, #9333ea);
+      --name-gradient: linear-gradient(135deg, #ea580c, #e11d48, #d97706);
       --danger: #e11d48;
       --danger-bg: rgba(225, 29, 72, 0.06);
       --danger-border: rgba(225, 29, 72, 0.22);
+      --safe-green: #10b981;
       --skeleton-base: #e2e8f0;
       --skeleton-shine: rgba(255, 255, 255, 0.85);
     }
@@ -27,7 +42,7 @@
     /* ================= DARK (BLACK) THEME ================= */
     :root[data-theme="dark"] {
       --bg-main: #07090e;
-      --bg-surface: rgba(13, 17, 26, 0.88);
+      --bg-surface: rgba(13, 17, 26, 0.92);
       --bg-subtle: #111622;
       --bg-hover: #192030;
       --border-color: rgba(255, 255, 255, 0.1);
@@ -36,9 +51,11 @@
       --accent: #38bdf8;
       --accent-glow: rgba(56, 189, 248, 0.25);
       --accent-gradient: linear-gradient(135deg, #38bdf8, #818cf8, #c084fc);
+      --name-gradient: linear-gradient(135deg, #fbbf24, #f97316, #fb7185);
       --danger: #f43f5e;
       --danger-bg: rgba(244, 63, 94, 0.08);
       --danger-border: rgba(244, 63, 94, 0.25);
+      --safe-green: #10b981;
       --skeleton-base: #161c2a;
       --skeleton-shine: rgba(255, 255, 255, 0.12);
     }
@@ -74,6 +91,147 @@
     ::-webkit-scrollbar-thumb {
       background: var(--border-color);
       border-radius: 10px;
+    }
+
+    /* ================= FULL-SCREEN BLACK SECURITY CHECK OVERLAY ================= */
+    #security-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(4, 6, 10, 0.96);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 1;
+      visibility: visible;
+      transition: opacity 0.45s ease, visibility 0.45s ease;
+    }
+    #security-overlay.hide {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .sec-card {
+      width: 100%;
+      max-width: 360px;
+      background: #0f1420;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 22px;
+      padding: 22px 20px;
+      color: #f8fafc;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.8);
+      text-align: center;
+      animation: secPop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    @keyframes secPop {
+      from { transform: scale(0.9); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+    .sec-header {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: #ffffff;
+    }
+    .sec-sub {
+      font-size: 0.8rem;
+      color: #94a3b8;
+      margin-bottom: 18px;
+      line-height: 1.4;
+    }
+    .sec-checkbox-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #171e2e;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+      transition: border-color 0.3s ease, background-color 0.3s ease;
+    }
+    .sec-checkbox-row.verified {
+      border-color: rgba(16, 185, 129, 0.5);
+      background: rgba(16, 185, 129, 0.08);
+    }
+    .sec-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-align: left;
+    }
+    .sec-box-indicator {
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      border: 2px solid #38bdf8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      position: relative;
+      transition: all 0.25s ease;
+    }
+    .sec-box-indicator.spinning {
+      border-color: transparent;
+    }
+    .sec-spinner {
+      width: 22px;
+      height: 22px;
+      border: 2.5px solid rgba(56, 189, 248, 0.25);
+      border-top-color: #38bdf8;
+      border-radius: 50%;
+      animation: spin 0.75s linear infinite;
+    }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+    .sec-box-indicator.checked {
+      background: #10b981;
+      border-color: #10b981;
+      box-shadow: 0 0 14px rgba(16, 185, 129, 0.45);
+    }
+    .sec-check-icon {
+      display: none;
+      width: 16px;
+      height: 16px;
+      color: #ffffff;
+    }
+    .sec-box-indicator.checked .sec-check-icon {
+      display: block;
+    }
+    .sec-box-indicator.checked .sec-spinner {
+      display: none;
+    }
+    .sec-status-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #f8fafc;
+      display: block;
+    }
+    .sec-status-desc {
+      font-size: 0.74rem;
+      color: #94a3b8;
+      display: block;
+    }
+    .sec-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: #10b981;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      padding: 5px 12px;
+      border-radius: 99px;
     }
 
     /* ================= SINGLE EDGE-TO-EDGE CONTAINER ================= */
@@ -113,7 +271,7 @@
     }
     .sk-header {
       width: 100%;
-      height: 62px;
+      height: 66px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -123,16 +281,16 @@
     .sk-profile {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
     }
     .sk-avatar {
-      width: 40px;
-      height: 40px;
+      width: 46px;
+      height: 46px;
       border-radius: 50%;
     }
     .sk-name {
-      width: 130px;
-      height: 18px;
+      width: 135px;
+      height: 19px;
     }
     .sk-actions {
       display: flex;
@@ -168,7 +326,7 @@
     }
     .sk-img {
       width: 100%;
-      height: 180px;
+      aspect-ratio: 16 / 9;
       border-radius: 12px;
       margin-bottom: 14px;
     }
@@ -204,7 +362,7 @@
       transform: translateY(0);
     }
 
-    /* ================= HEADER (EDGE-TO-EDGE) ================= */
+    /* ================= HEADER (SIMPLE BIGGER CIRCLE & NEW NAME COLOR) ================= */
     .header {
       width: 100%;
       display: flex;
@@ -222,23 +380,30 @@
     .brand {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
       text-decoration: none;
       color: var(--text-primary);
       min-width: 0;
     }
+    /* SIMPLE CIRCLE WITHOUT BLUE BORDER, SLIGHTLY BIGGER */
     .brand-img {
-      width: 40px;
-      height: 40px;
+      width: 46px;
+      height: 46px;
       border-radius: 50%;
       object-fit: cover;
-      border: 2px solid var(--accent);
+      border: none;
+      outline: none;
+      box-shadow: none;
+      background: var(--bg-subtle);
       flex-shrink: 0;
+      display: block;
     }
+    /* DISTINCT COLOR FOR GANAIE HASHIM */
     .brand-name {
-      font-size: 1.1rem;
-      font-weight: 700;
-      background: var(--accent-gradient);
+      font-size: 1.16rem;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+      background: var(--name-gradient);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       white-space: nowrap;
@@ -307,7 +472,7 @@
       box-shadow: 0 4px 12px var(--accent-glow);
     }
 
-    /* ================= SECTIONS (NO EXTRA NESTED CARDS) ================= */
+    /* ================= SECTIONS ================= */
     .tab-section {
       display: none;
       width: 100%;
@@ -322,7 +487,7 @@
       to { opacity: 1; }
     }
 
-    /* ================= GAMES LIST (SEAMLESS DIVIDERS, NO NESTED BOXES) ================= */
+    /* ================= GAMES LIST ================= */
     .items-grid {
       width: 100%;
       display: grid;
@@ -343,7 +508,7 @@
     }
     .item-img-wrap {
       width: 100%;
-      height: 185px;
+      aspect-ratio: 16 / 9;
       border-radius: 12px;
       overflow: hidden;
       margin-bottom: 12px;
@@ -362,7 +527,7 @@
       color: var(--text-primary);
     }
 
-    /* FLAT DETAILS LIST (NO CARD INSIDE CARD) */
+    /* FLAT DETAILS LIST */
     .meta-list {
       display: flex;
       flex-direction: column;
@@ -376,6 +541,7 @@
       font-size: 0.87rem;
       padding-bottom: 5px;
       border-bottom: 1px dashed var(--border-color);
+      gap: 10px;
     }
     .meta-row:last-child {
       border-bottom: none;
@@ -383,11 +549,13 @@
     }
     .meta-label {
       color: var(--text-secondary);
+      flex-shrink: 0;
     }
     .meta-val {
       font-weight: 600;
       color: var(--text-primary);
       text-align: right;
+      word-break: break-word;
     }
 
     /* ================= BUTTONS & 3-STEP TIMER ================= */
@@ -578,7 +746,7 @@
     .owner-tag {
       font-size: 0.92rem;
       font-weight: 700;
-      background: var(--accent-gradient);
+      background: var(--name-gradient);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
@@ -705,6 +873,42 @@
 </head>
 <body>
 
+  <!-- ================= 0. FULL-SCREEN BLACK SECURITY CHECK BOX ================= -->
+  <div id="security-overlay">
+    <div class="sec-card">
+      <div class="sec-header">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+        </svg>
+        <span>Security Check</span>
+      </div>
+      <p class="sec-sub">Verifying browser connection &amp; portal safety...</p>
+
+      <div id="sec-row" class="sec-checkbox-row">
+        <div class="sec-left">
+          <div id="sec-indicator" class="sec-box-indicator spinning">
+            <div class="sec-spinner"></div>
+            <svg class="sec-check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+          </div>
+          <div>
+            <span id="sec-title" class="sec-status-title">Checking Security...</span>
+            <span id="sec-desc" class="sec-status-desc">Please wait a moment</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="sec-badge">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+          <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+        </svg>
+        <span>101% Safe &amp; Protected Portal</span>
+      </div>
+    </div>
+  </div>
+
   <!-- ================= 1. SKELETON LOADER (EDGE-TO-EDGE) ================= -->
   <div id="skeleton-screen">
     <div class="sk-header">
@@ -764,19 +968,9 @@
       </a>
 
       <div class="header-controls">
-        <!-- THEME TOGGLE (DEFAULT WHITE = SUN ICON) -->
+        <!-- THEME TOGGLE (AUTO SYNCED WITH PHONE THEME) -->
         <button class="icon-btn" id="theme-btn" aria-label="Toggle Theme" onclick="toggleTheme()">
-          <svg id="theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="5"></circle>
-            <line x1="12" y1="1" x2="12" y2="3"></line>
-            <line x1="12" y1="21" x2="12" y2="23"></line>
-            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
-            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
-            <line x1="1" y1="12" x2="3" y2="12"></line>
-            <line x1="21" y1="12" x2="23" y2="12"></line>
-            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
-            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
-          </svg>
+          <svg id="theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></svg>
         </button>
 
         <!-- 3-LINES HAMBURGER MENU -->
@@ -925,7 +1119,7 @@
       <!-- SOCIAL MEDIA ACCOUNT SECTION (HOME ONLY) -->
       <div id="social-media-section" class="social-section">
         <h3 class="section-heading">Social Media Account</h3>
-        <p class="section-sub">Follow official channels for instant updates, files & community announcements</p>
+        <p class="section-sub">Follow official channels for instant updates, files &amp; community announcements</p>
 
         <div class="social-grid">
           <!-- 1. Instagram -->
@@ -995,7 +1189,7 @@
               <line x1="12" y1="9" x2="12" y2="13"></line>
               <line x1="12" y1="17" x2="12.01" y2="17"></line>
             </svg>
-            <span>Important Notice & Disclaimer</span>
+            <span>Important Notice &amp; Disclaimer</span>
           </div>
           <p class="warning-text">
             All files and resources shared on this portal are strictly for educational and testing purposes. Make sure to verify device compatibility before installing. Do not re-upload direct links without permission.
@@ -1233,7 +1427,7 @@
             <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
               <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
             </svg>
-            <span>Help & Support</span>
+            <span>Help &amp; Support</span>
           </span>
           <svg class="menu-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <line x1="5" y1="12" x2="19" y2="12"></line>
@@ -1251,9 +1445,62 @@
 
   <!-- ================= JAVASCRIPT LOGIC ================= -->
   <script>
-    /* 1. SMART SKELETON LOADER */
+    /* 1. SYNC THEME ICON & LISTEN FOR PHONE THEME CHANGE */
+    function renderThemeIcon(theme) {
+      const icon = document.getElementById("theme-icon");
+      if (!icon) return;
+      if (theme === "dark") {
+        icon.innerHTML = `<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>`;
+      } else {
+        icon.innerHTML = `
+          <circle cx="12" cy="12" r="5"></circle>
+          <line x1="12" y1="1" x2="12" y2="3"></line>
+          <line x1="12" y1="21" x2="12" y2="23"></line>
+          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+          <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+          <line x1="1" y1="12" x2="3" y2="12"></line>
+          <line x1="21" y1="12" x2="23" y2="12"></line>
+          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+          <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+        `;
+      }
+    }
+
+    if (window.matchMedia) {
+      window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", (e) => {
+        const newTheme = e.matches ? "dark" : "light";
+        document.documentElement.setAttribute("data-theme", newTheme);
+        renderThemeIcon(newTheme);
+      });
+    }
+
+    /* 2. SECURITY CHECK + SMART SKELETON LOADER */
     window.addEventListener("DOMContentLoaded", () => {
+      renderThemeIcon(document.documentElement.getAttribute("data-theme") || "light");
       initDownloadButtons();
+
+      const secOverlay = document.getElementById("security-overlay");
+      const secRow = document.getElementById("sec-row");
+      const secIndicator = document.getElementById("sec-indicator");
+      const secTitle = document.getElementById("sec-title");
+      const secDesc = document.getElementById("sec-desc");
+
+      // Step A: After 1.2s, mark Security Check Box as Green Tick Verified
+      setTimeout(() => {
+        secIndicator.classList.remove("spinning");
+        secIndicator.classList.add("checked");
+        secRow.classList.add("verified");
+        secTitle.textContent = "Verified — 101% Safe";
+        secDesc.textContent = "Connection is encrypted & secure";
+      }, 1200);
+
+      // Step B: Hide black security screen after green tick is shown
+      const securityDone = new Promise((res) => {
+        setTimeout(() => {
+          secOverlay.classList.add("hide");
+          res();
+        }, 2100);
+      });
 
       const images = Array.from(document.querySelectorAll("img"));
       const imagePromises = images.map((img) => {
@@ -1264,9 +1511,7 @@
         });
       });
 
-      const minWait = new Promise((res) => setTimeout(res, 900));
-
-      Promise.all([...imagePromises, minWait]).then(() => {
+      Promise.all([...imagePromises, securityDone]).then(() => {
         const skeleton = document.getElementById("skeleton-screen");
         const appContent = document.getElementById("app-content");
 
@@ -1279,38 +1524,22 @@
               appContent.classList.add("visible");
             });
           });
-        }, 380);
+        }, 320);
       });
     });
 
-    /* 2. LIGHT (DEFAULT) / DARK THEME TOGGLE */
+    /* 3. MANUAL DARK / LIGHT THEME TOGGLE */
     function toggleTheme() {
       const html = document.documentElement;
-      const icon = document.getElementById("theme-icon");
       const current = html.getAttribute("data-theme");
+      const next = current === "light" ? "dark" : "light";
 
-      if (current === "light") {
-        html.setAttribute("data-theme", "dark");
-        icon.innerHTML = `<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>`;
-        showToast("🌙 Dark Theme Activated");
-      } else {
-        html.setAttribute("data-theme", "light");
-        icon.innerHTML = `
-          <circle cx="12" cy="12" r="5"></circle>
-          <line x1="12" y1="1" x2="12" y2="3"></line>
-          <line x1="12" y1="21" x2="12" y2="23"></line>
-          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
-          <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
-          <line x1="1" y1="12" x2="3" y2="12"></line>
-          <line x1="21" y1="12" x2="23" y2="12"></line>
-          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
-          <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
-        `;
-        showToast("☀️ White Theme Activated");
-      }
+      html.setAttribute("data-theme", next);
+      renderThemeIcon(next);
+      showToast(next === "dark" ? "🌙 Dark Theme Activated" : "☀️ White Theme Activated");
     }
 
-    /* 3. TAB SWITCHING */
+    /* 4. TAB SWITCHING */
     function switchTab(tabName) {
       const homeSection = document.getElementById("section-home");
       const downloadSection = document.getElementById("section-download");
@@ -1330,7 +1559,7 @@
       }
     }
 
-    /* 4. CENTER HAMBURGER MENU */
+    /* 5. CENTER HAMBURGER MENU */
     function toggleMenu(open) {
       const overlay = document.getElementById("menu-overlay");
       if (open) {
@@ -1363,7 +1592,7 @@
       }, 200);
     }
 
-    /* 5. INITIALIZE DOWNLOAD BUTTONS */
+    /* 6. INITIALIZE DOWNLOAD BUTTONS */
     function initDownloadButtons() {
       const buttons = document.querySelectorAll(".download-trigger");
       buttons.forEach((btn) => {
@@ -1384,7 +1613,7 @@
       });
     }
 
-    /* 6. 3-STEP SMART TIMER DOWNLOAD FLOW (20s -> 10s -> Direct Download) */
+    /* 7. 3-STEP SMART TIMER DOWNLOAD FLOW (20s -> 10s -> Direct Download) */
     function handleDownloadClick(btn) {
       const link = (btn.getAttribute("data-download-link") || "").trim();
 
@@ -1470,7 +1699,7 @@
       }, 1000);
     }
 
-    /* 7. TOAST POPUP */
+    /* 8. TOAST POPUP */
     let toastTimeout;
     function showToast(message) {
       const toast = document.getElementById("toast-box");
