@@ -18,46 +18,46 @@
   </script>
 
   <style>
-    /* ================= LIGHT (WHITE) THEME ================= */
+    /* ================= PREMIUM LIGHT THEME ================= */
     :root[data-theme="light"] {
-      --bg-main: #ffffff;
-      --bg-surface: rgba(255, 255, 255, 0.92);
-      --bg-subtle: #f4f7fb;
-      --bg-hover: #edf2f9;
+      --bg-main: #f8fafc;
+      --bg-surface: rgba(255, 255, 255, 0.94);
+      --bg-subtle: #f1f5f9;
+      --bg-hover: #e2e8f0;
       --border-color: #e2e8f0;
       --text-primary: #0f172a;
-      --text-secondary: #475569;
-      --accent: #0284c7;
-      --accent-glow: rgba(2, 132, 199, 0.22);
-      --accent-gradient: linear-gradient(135deg, #0284c7, #4f46e5, #9333ea);
-      --name-gradient: linear-gradient(135deg, #ea580c, #e11d48, #d97706);
+      --text-secondary: #64748b;
+      --accent: #7c3aed;
+      --accent-glow: rgba(124, 58, 237, 0.25);
+      --accent-gradient: linear-gradient(135deg, #6366f1, #8b5cf6, #d946ef);
+      --name-gradient: linear-gradient(135deg, #7c3aed, #db2777, #ea580c);
       --danger: #e11d48;
-      --danger-bg: rgba(225, 29, 72, 0.06);
-      --danger-border: rgba(225, 29, 72, 0.22);
+      --danger-bg: rgba(225, 29, 72, 0.07);
+      --danger-border: rgba(225, 29, 72, 0.24);
       --safe-green: #10b981;
       --skeleton-base: #e2e8f0;
       --skeleton-shine: rgba(255, 255, 255, 0.85);
     }
 
-    /* ================= DARK (BLACK) THEME ================= */
+    /* ================= PREMIUM DARK THEME ================= */
     :root[data-theme="dark"] {
-      --bg-main: #07090e;
-      --bg-surface: rgba(13, 17, 26, 0.92);
-      --bg-subtle: #111622;
-      --bg-hover: #192030;
-      --border-color: rgba(255, 255, 255, 0.1);
+      --bg-main: #090a10;
+      --bg-surface: rgba(15, 17, 26, 0.94);
+      --bg-subtle: #141724;
+      --bg-hover: #1e2235;
+      --border-color: rgba(255, 255, 255, 0.09);
       --text-primary: #f8fafc;
       --text-secondary: #94a3b8;
-      --accent: #38bdf8;
-      --accent-glow: rgba(56, 189, 248, 0.25);
-      --accent-gradient: linear-gradient(135deg, #38bdf8, #818cf8, #c084fc);
-      --name-gradient: linear-gradient(135deg, #fbbf24, #f97316, #fb7185);
-      --danger: #f43f5e;
-      --danger-bg: rgba(244, 63, 94, 0.08);
-      --danger-border: rgba(244, 63, 94, 0.25);
+      --accent: #a78bfa;
+      --accent-glow: rgba(167, 139, 250, 0.26);
+      --accent-gradient: linear-gradient(135deg, #6366f1, #8b5cf6, #ec4899);
+      --name-gradient: linear-gradient(135deg, #38bdf8, #a78bfa, #f472b6);
+      --danger: #fb7185;
+      --danger-bg: rgba(244, 63, 94, 0.1);
+      --danger-border: rgba(244, 63, 94, 0.28);
       --safe-green: #10b981;
-      --skeleton-base: #161c2a;
-      --skeleton-shine: rgba(255, 255, 255, 0.12);
+      --skeleton-base: #161927;
+      --skeleton-shine: rgba(255, 255, 255, 0.1);
     }
 
     /* ================= RESET & ZERO GAP EDGE-TO-EDGE ================= */
@@ -93,13 +93,11 @@
       border-radius: 10px;
     }
 
-    /* ================= FULL-SCREEN BLACK SECURITY CHECK OVERLAY ================= */
+    /* ================= SIMPLE & CLEAN SECURITY CHECK OVERLAY ================= */
     #security-overlay {
       position: fixed;
       inset: 0;
-      background: rgba(4, 6, 10, 0.96);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
+      background: var(--bg-main);
       z-index: 9999;
       display: flex;
       align-items: center;
@@ -107,131 +105,79 @@
       padding: 20px;
       opacity: 1;
       visibility: visible;
-      transition: opacity 0.45s ease, visibility 0.45s ease;
+      transition: opacity 0.35s ease, visibility 0.35s ease;
     }
     #security-overlay.hide {
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
     }
-    .sec-card {
-      width: 100%;
-      max-width: 360px;
-      background: #0f1420;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 22px;
-      padding: 22px 20px;
-      color: #f8fafc;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.8);
-      text-align: center;
-      animation: secPop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
-    }
-    @keyframes secPop {
-      from { transform: scale(0.9); opacity: 0; }
-      to { transform: scale(1); opacity: 1; }
-    }
-    .sec-header {
+    .sec-simple-box {
       display: flex;
       align-items: center;
-      justify-content: center;
-      gap: 8px;
-      font-size: 1.05rem;
-      font-weight: 700;
-      margin-bottom: 6px;
-      color: #ffffff;
+      gap: 14px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      padding: 16px 24px;
+      border-radius: 99px;
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.12);
+      animation: secFadeIn 0.3s ease;
+      transition: border-color 0.3s ease, transform 0.3s ease;
     }
-    .sec-sub {
-      font-size: 0.8rem;
-      color: #94a3b8;
-      margin-bottom: 18px;
-      line-height: 1.4;
-    }
-    .sec-checkbox-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      background: #171e2e;
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: 14px;
-      padding: 14px 16px;
-      margin-bottom: 14px;
-      transition: border-color 0.3s ease, background-color 0.3s ease;
-    }
-    .sec-checkbox-row.verified {
+    .sec-simple-box.verified {
       border-color: rgba(16, 185, 129, 0.5);
-      background: rgba(16, 185, 129, 0.08);
+      transform: scale(1.02);
     }
-    .sec-left {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      text-align: left;
+    @keyframes secFadeIn {
+      from { transform: translateY(8px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
     }
-    .sec-box-indicator {
-      width: 26px;
-      height: 26px;
-      border-radius: 7px;
-      border: 2px solid #38bdf8;
+    .sec-icon-wrap {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
       position: relative;
-      transition: all 0.25s ease;
-    }
-    .sec-box-indicator.spinning {
-      border-color: transparent;
     }
     .sec-spinner {
-      width: 22px;
-      height: 22px;
-      border: 2.5px solid rgba(56, 189, 248, 0.25);
-      border-top-color: #38bdf8;
+      width: 24px;
+      height: 24px;
+      border: 2.5px solid var(--border-color);
+      border-top-color: var(--accent);
       border-radius: 50%;
-      animation: spin 0.75s linear infinite;
+      animation: spin 0.7s linear infinite;
     }
     @keyframes spin {
       to { transform: rotate(360deg); }
     }
-    .sec-box-indicator.checked {
-      background: #10b981;
-      border-color: #10b981;
-      box-shadow: 0 0 14px rgba(16, 185, 129, 0.45);
-    }
     .sec-check-icon {
       display: none;
-      width: 16px;
-      height: 16px;
-      color: #ffffff;
+      width: 26px;
+      height: 26px;
+      color: var(--safe-green);
     }
-    .sec-box-indicator.checked .sec-check-icon {
-      display: block;
-    }
-    .sec-box-indicator.checked .sec-spinner {
+    .sec-icon-wrap.checked .sec-spinner {
       display: none;
     }
-    .sec-status-title {
-      font-size: 0.9rem;
+    .sec-icon-wrap.checked .sec-check-icon {
+      display: block;
+    }
+    .sec-text-wrap {
+      display: flex;
+      flex-direction: column;
+      text-align: left;
+    }
+    .sec-title {
+      font-size: 0.93rem;
       font-weight: 700;
-      color: #f8fafc;
-      display: block;
+      color: var(--text-primary);
     }
-    .sec-status-desc {
-      font-size: 0.74rem;
-      color: #94a3b8;
-      display: block;
-    }
-    .sec-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      font-size: 0.74rem;
-      font-weight: 600;
-      color: #10b981;
-      background: rgba(16, 185, 129, 0.12);
-      border: 1px solid rgba(16, 185, 129, 0.3);
-      padding: 5px 12px;
-      border-radius: 99px;
+    .sec-sub {
+      font-size: 0.75rem;
+      color: var(--text-secondary);
     }
 
     /* ================= SINGLE EDGE-TO-EDGE CONTAINER ================= */
@@ -362,7 +308,7 @@
       transform: translateY(0);
     }
 
-    /* ================= HEADER (SIMPLE BIGGER CIRCLE & NEW NAME COLOR) ================= */
+    /* ================= HEADER ================= */
     .header {
       width: 100%;
       display: flex;
@@ -385,20 +331,16 @@
       color: var(--text-primary);
       min-width: 0;
     }
-    /* SIMPLE CIRCLE WITHOUT BLUE BORDER, SLIGHTLY BIGGER */
     .brand-img {
       width: 46px;
       height: 46px;
       border-radius: 50%;
       object-fit: cover;
       border: none;
-      outline: none;
-      box-shadow: none;
       background: var(--bg-subtle);
       flex-shrink: 0;
       display: block;
     }
-    /* DISTINCT COLOR FOR GANAIE HASHIM */
     .brand-name {
       font-size: 1.16rem;
       font-weight: 800;
@@ -437,7 +379,7 @@
       height: 19px;
     }
 
-    /* ================= TABS BAR (EDGE-TO-EDGE) ================= */
+    /* ================= TABS BAR ================= */
     .tabs-bar {
       width: 100%;
       display: grid;
@@ -469,7 +411,7 @@
     .tab-btn.active {
       background: var(--accent-gradient);
       color: #ffffff;
-      box-shadow: 0 4px 12px var(--accent-glow);
+      box-shadow: 0 4px 14px var(--accent-glow);
     }
 
     /* ================= SECTIONS ================= */
@@ -709,7 +651,7 @@
       text-overflow: ellipsis;
     }
 
-    /* ================= FOOTER (EDGE-TO-EDGE) ================= */
+    /* ================= FOOTER ================= */
     .footer-section {
       width: 100%;
       padding: 18px 16px 26px;
@@ -873,38 +815,19 @@
 </head>
 <body>
 
-  <!-- ================= 0. FULL-SCREEN BLACK SECURITY CHECK BOX ================= -->
+  <!-- ================= 0. SIMPLE & CLEAN SECURITY CHECK ================= -->
   <div id="security-overlay">
-    <div class="sec-card">
-      <div class="sec-header">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+    <div id="sec-box" class="sec-simple-box">
+      <div id="sec-indicator" class="sec-icon-wrap">
+        <div class="sec-spinner"></div>
+        <svg class="sec-check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+          <polyline points="22 4 12 14.01 9 11.01"></polyline>
         </svg>
-        <span>Security Check</span>
       </div>
-      <p class="sec-sub">Verifying browser connection &amp; portal safety...</p>
-
-      <div id="sec-row" class="sec-checkbox-row">
-        <div class="sec-left">
-          <div id="sec-indicator" class="sec-box-indicator spinning">
-            <div class="sec-spinner"></div>
-            <svg class="sec-check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-              <polyline points="20 6 9 17 4 12"></polyline>
-            </svg>
-          </div>
-          <div>
-            <span id="sec-title" class="sec-status-title">Checking Security...</span>
-            <span id="sec-desc" class="sec-status-desc">Please wait a moment</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="sec-badge">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-          <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
-          <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
-        </svg>
-        <span>101% Safe &amp; Protected Portal</span>
+      <div class="sec-text-wrap">
+        <span id="sec-title" class="sec-title">Checking Security...</span>
+        <span id="sec-desc" class="sec-sub">Please wait a moment</span>
       </div>
     </div>
   </div>
@@ -968,7 +891,7 @@
       </a>
 
       <div class="header-controls">
-        <!-- THEME TOGGLE (AUTO SYNCED WITH PHONE THEME) -->
+        <!-- THEME TOGGLE -->
         <button class="icon-btn" id="theme-btn" aria-label="Toggle Theme" onclick="toggleTheme()">
           <svg id="theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></svg>
         </button>
@@ -1013,10 +936,8 @@
         <div class="game-item">
           <div>
             <div class="item-img-wrap">
-              <!-- YAHAN GAME 1 IMAGE LINK DAALEIN (HUGGING FACE) -->
               <img src="https://huggingface.co/datasets/ganaiehashim27/hashim/resolve/main/file_0000000036bc8210b8f7d38526181d15.png" alt="Game 1" class="item-img" />
             </div>
-            <!-- YAHAN GAME 1 DETAILS CHANGE KAREIN -->
             <h2 class="item-title">Free Fire Indian</h2>
             <div class="meta-list">
               <div class="meta-row">
@@ -1033,7 +954,6 @@
               </div>
             </div>
           </div>
-          <!-- YAHAN GAME 1 KA LINK DAALEIN -->
           <a href="https://play.google.com/store/apps/details?id=com.garena.game.ffi" target="_blank" rel="noopener" class="action-btn">
             <span>Game Link</span>
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -1048,10 +968,8 @@
         <div class="game-item">
           <div>
             <div class="item-img-wrap">
-              <!-- YAHAN GAME 2 IMAGE LINK DAALEIN (HUGGING FACE) -->
               <img src="https://huggingface.co/datasets/ganaiehashim27/hashim/resolve/main/file_0000000058f48210b9beeabfb9c090e5.png" alt="Game 2" class="item-img" />
             </div>
-            <!-- YAHAN GAME 2 DETAILS CHANGE KAREIN -->
             <h2 class="item-title">Free Fire Max</h2>
             <div class="meta-list">
               <div class="meta-row">
@@ -1068,7 +986,6 @@
               </div>
             </div>
           </div>
-          <!-- YAHAN GAME 2 KA LINK DAALEIN -->
           <a href="https://play.google.com/store/apps/details?id=com.dts.freefiremax" target="_blank" rel="noopener" class="action-btn">
             <span>Game Link</span>
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -1083,10 +1000,8 @@
         <div class="game-item">
           <div>
             <div class="item-img-wrap">
-              <!-- YAHAN GAME 3 IMAGE LINK DAALEIN (HUGGING FACE) -->
               <img src="https://huggingface.co/datasets/ganaiehashim27/hashim/resolve/main/file_00000000a8a08210b521d894866a0761.png" alt="Game 3" class="item-img" />
             </div>
-            <!-- YAHAN GAME 3 DETAILS CHANGE KAREIN -->
             <h2 class="item-title">Global Free Fire</h2>
             <div class="meta-list">
               <div class="meta-row">
@@ -1103,7 +1018,6 @@
               </div>
             </div>
           </div>
-          <!-- YAHAN GAME 3 KA LINK DAALEIN -->
           <a href="https://files.an1.co/free-fire_1.132.1-an1.com.apk" target="_blank" rel="noopener" class="action-btn">
             <span>Game Link</span>
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -1210,10 +1124,8 @@
         <div class="game-item">
           <div>
             <div class="item-img-wrap">
-              <!-- YAHAN DOWNLOAD FILE 1 IMAGE LINK DAALEIN (HUGGING FACE) -->
               <img src="https://huggingface.co/datasets/ganaiehashim27/hashim/resolve/main/file_00000000ab90820bb99d1cbe748f55b6.png" alt="File 1" class="item-img" />
             </div>
-            <!-- YAHAN DOWNLOAD FILE 1 DETAILS CHANGE KAREIN -->
             <h2 class="item-title">Free Fire India Hologram</h2>
             <div class="meta-list">
               <div class="meta-row">
@@ -1241,7 +1153,6 @@
                 <div class="step-bar-fill"></div>
               </div>
             </div>
-            <!-- 👇 YAHAN data-download-link MEIN APNA HUGGING FACE FILE LINK DAALEIN 👇 -->
             <button
               class="action-btn download-trigger"
               data-download-link="https://huggingface.co/datasets/ganaiehashim27/Hologram/resolve/main/H%40LOGRAM-FFI-BY-HASHIM.zip?download=true"
@@ -1256,10 +1167,8 @@
         <div class="game-item">
           <div>
             <div class="item-img-wrap">
-              <!-- YAHAN DOWNLOAD FILE 2 IMAGE LINK DAALEIN (HUGGING FACE) -->
               <img src="https://huggingface.co/datasets/ganaiehashim27/hashim/resolve/main/file_0000000033808211b00c4264e1cdce89.png" alt="File 2" class="item-img" />
             </div>
-            <!-- YAHAN DOWNLOAD FILE 2 DETAILS CHANGE KAREIN -->
             <h2 class="item-title">Free Fire Max Hologram</h2>
             <div class="meta-list">
               <div class="meta-row">
@@ -1287,7 +1196,6 @@
                 <div class="step-bar-fill"></div>
               </div>
             </div>
-            <!-- 👇 YAHAN data-download-link MEIN APNA HUGGING FACE FILE LINK DAALEIN 👇 -->
             <button
               class="action-btn download-trigger"
               data-download-link="https://huggingface.co/datasets/ganaiehashim27/Hologram/resolve/main/H%40LOGRAM-FFM-BY-HASHIM.zip?download=true"
@@ -1302,10 +1210,8 @@
         <div class="game-item">
           <div>
             <div class="item-img-wrap">
-              <!-- YAHAN DOWNLOAD FILE 3 IMAGE LINK DAALEIN (HUGGING FACE) -->
               <img src="https://huggingface.co/datasets/ganaiehashim27/hashim/resolve/main/file_00000000cebc820b8864e6f043c39e4b.png" alt="File 3" class="item-img" />
             </div>
-            <!-- YAHAN DOWNLOAD FILE 3 DETAILS CHANGE KAREIN -->
             <h2 class="item-title">Global Free Fire Hologram</h2>
             <div class="meta-list">
               <div class="meta-row">
@@ -1333,7 +1239,6 @@
                 <div class="step-bar-fill"></div>
               </div>
             </div>
-            <!-- 👇 YAHAN data-download-link="" KHALI HAI, ISLIYE AUTOMATIC "File Not Available" DIKHEGA 👇 -->
             <button
               class="action-btn download-trigger"
               data-download-link=""
@@ -1346,7 +1251,7 @@
 
       </div>
 
-      <!-- FOOTER (DOWNLOAD TAB - NO SOCIAL MEDIA LINKS) -->
+      <!-- FOOTER (DOWNLOAD TAB) -->
       <footer class="footer-section">
         <div class="warning-box">
           <div class="warning-title">
@@ -1382,7 +1287,6 @@
       </div>
 
       <div class="menu-list">
-        <!-- Option 1: Home -->
         <button class="menu-link" onclick="menuGoHome()">
           <span class="menu-link-left">
             <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
@@ -1397,7 +1301,6 @@
           </svg>
         </button>
 
-        <!-- Option 2: Social Media -->
         <button class="menu-link" onclick="menuGoSocial()">
           <span class="menu-link-left">
             <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
@@ -1415,7 +1318,6 @@
           </svg>
         </button>
 
-        <!-- Option 3: Help & Support -->
         <a
           href="https://www.instagram.com/with_hashim27?evlk=bGxpem9ocW1xMnJi"
           target="_blank"
@@ -1474,32 +1376,31 @@
       });
     }
 
-    /* 2. SECURITY CHECK + SMART SKELETON LOADER */
+    /* 2. SIMPLE SECURITY CHECK + SMART SKELETON LOADER */
     window.addEventListener("DOMContentLoaded", () => {
       renderThemeIcon(document.documentElement.getAttribute("data-theme") || "light");
       initDownloadButtons();
 
       const secOverlay = document.getElementById("security-overlay");
-      const secRow = document.getElementById("sec-row");
+      const secBox = document.getElementById("sec-box");
       const secIndicator = document.getElementById("sec-indicator");
       const secTitle = document.getElementById("sec-title");
       const secDesc = document.getElementById("sec-desc");
 
-      // Step A: After 1.2s, mark Security Check Box as Green Tick Verified
+      // Step A: Quick & clean verification tick after 0.9s
       setTimeout(() => {
-        secIndicator.classList.remove("spinning");
         secIndicator.classList.add("checked");
-        secRow.classList.add("verified");
-        secTitle.textContent = "Verified — 101% Safe";
-        secDesc.textContent = "Connection is encrypted & secure";
-      }, 1200);
+        secBox.classList.add("verified");
+        secTitle.textContent = "Verified & Safe";
+        secDesc.textContent = "Opening portal...";
+      }, 900);
 
-      // Step B: Hide black security screen after green tick is shown
+      // Step B: Smoothly fade out security overlay after 1.5s
       const securityDone = new Promise((res) => {
         setTimeout(() => {
           secOverlay.classList.add("hide");
           res();
-        }, 2100);
+        }, 1500);
       });
 
       const images = Array.from(document.querySelectorAll("img"));
@@ -1536,7 +1437,7 @@
 
       html.setAttribute("data-theme", next);
       renderThemeIcon(next);
-      showToast(next === "dark" ? "🌙 Dark Theme Activated" : "☀️ White Theme Activated");
+      showToast(next === "dark" ? "🌙 Dark Theme Activated" : "☀️ Light Theme Activated");
     }
 
     /* 4. TAB SWITCHING */
